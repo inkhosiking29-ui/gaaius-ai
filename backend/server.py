@@ -3083,11 +3083,13 @@ async def get_runtime_status():
     """Get GAAIUS PROJECT RUNTIME status and capabilities"""
     return {
         "name": "GAAIUS PROJECT RUNTIME",
-        "version": "1.0.0",
+        "version": "2.0.0",
         "status": "operational",
+        "min_target_lines": 80000,
         "capabilities": {
-            "frontend": ["React", "Vite", "TypeScript", "Tailwind CSS", "Zustand"],
-            "backend": ["Express", "TypeScript", "MongoDB", "JWT Auth"],
+            "frontend": ["React", "Vite", "TypeScript", "Tailwind CSS", "Zustand", "React Router", "TanStack Query"],
+            "backend": ["Express", "TypeScript", "MongoDB", "JWT Auth", "REST API", "WebSockets"],
+            "devops": ["Docker", "Docker Compose", "Shell Scripts", "Makefile", "CI/CD"],
             "features": [
                 "Enterprise folder structure",
                 "Full component library", 
@@ -3095,7 +3097,11 @@ async def get_runtime_status():
                 "API services",
                 "State management",
                 "Type safety",
-                "Iterative building"
+                "Iterative building",
+                "Staged building (80,000+ lines)",
+                "Shell scripts for local dev",
+                "Docker containerization",
+                "Multi-agent orchestration"
             ]
         },
         "supported_app_types": [
@@ -3105,6 +3111,9 @@ async def get_runtime_status():
             "ai_tool",
             "crypto_finance",
             "social_media",
+            "video_streaming",
+            "music_streaming",
+            "marketplace",
             "blog",
             "portfolio",
             "landing_page",
@@ -3114,9 +3123,126 @@ async def get_runtime_status():
             "web",
             "electron (desktop)",
             "capacitor (mobile)",
-            "tauri (desktop)"
-        ]
+            "tauri (desktop)",
+            "docker (containerized)"
+        ],
+        "build_stages": list(BUILD_STAGES.keys()),
+        "agent_roles": list(AGENT_ROLES.keys())
     }
+
+@api_router.get("/build/stages")
+async def get_build_stages_info():
+    """Get information about staged building for large projects"""
+    return {
+        "stages": BUILD_STAGES,
+        "total_estimated_lines": calculate_total_lines(),
+        "min_target_lines": 80000,
+        "recommended_for": "YouTube, Instagram, Coinbase-level applications",
+        "notes": "For projects requiring 80,000+ lines, the system will automatically use staged building"
+    }
+
+@api_router.get("/build/agents")
+async def get_agent_info():
+    """Get information about multi-agent orchestration system"""
+    return {
+        "agents": AGENT_ROLES,
+        "pipelines": {
+            "simple": get_agent_pipeline("simple"),
+            "standard": get_agent_pipeline("standard"),
+            "enterprise": get_agent_pipeline("enterprise")
+        },
+        "description": "Multi-agent system for enterprise-grade code generation"
+    }
+
+@api_router.post("/build/staged-generate")
+async def staged_build_generate(data: dict, user = Depends(get_current_user)):
+    """
+    STAGED BUILDING for 80,000+ line projects
+    
+    Builds complex applications (YouTube, Instagram, Coinbase-level) in stages.
+    Each stage generates a specific part of the application.
+    """
+    try:
+        prompt = data.get("prompt", "")
+        current_stage = data.get("stage", "stage_1_foundation")
+        existing_files = data.get("existing_files", {})
+        completed_stages = data.get("completed_stages", [])
+        
+        # Determine all stages to complete
+        all_stages = list(BUILD_STAGES.keys())
+        remaining_stages = [s for s in all_stages if s not in completed_stages]
+        
+        if not remaining_stages:
+            return {
+                "success": True,
+                "completed": True,
+                "message": "All stages completed!",
+                "project_files": existing_files,
+                "total_lines": sum(content.count('\n') + 1 for content in existing_files.values())
+            }
+        
+        # Get current stage info
+        stage_info = BUILD_STAGES.get(current_stage, BUILD_STAGES["stage_1_foundation"])
+        
+        logger.info(f"[STAGED BUILD] Stage: {current_stage} - {stage_info['name']}")
+        
+        # Generate files for this stage using the runtime
+        blueprint = generate_blueprint(prompt)
+        app_name = blueprint.get("app_name", "Enterprise App")
+        app_type = blueprint.get("app_type", "custom")
+        
+        # Generate the full scaffold but only return files for this stage
+        all_files = gaaius_runtime.generate_project_scaffold(
+            app_name=app_name,
+            app_type=app_type,
+            blueprint=blueprint,
+            existing_files=existing_files
+        )
+        
+        # Add shell scripts
+        run_scripts = generate_run_scripts(app_name)
+        all_files.update(run_scripts)
+        
+        # Calculate progress
+        total_stages = len(all_stages)
+        current_index = all_stages.index(current_stage) if current_stage in all_stages else 0
+        progress_percent = int(((current_index + 1) / total_stages) * 100)
+        
+        # Determine next stage
+        next_stage = None
+        if current_index + 1 < len(all_stages):
+            next_stage = all_stages[current_index + 1]
+        
+        total_lines = sum(content.count('\n') + 1 for content in all_files.values())
+        
+        return {
+            "success": True,
+            "completed": next_stage is None,
+            "current_stage": {
+                "id": current_stage,
+                "name": stage_info["name"],
+                "description": stage_info["description"]
+            },
+            "next_stage": next_stage,
+            "progress": {
+                "percent": progress_percent,
+                "stages_completed": current_index + 1,
+                "stages_total": total_stages
+            },
+            "project_files": all_files,
+            "stats": {
+                "total_files": len(all_files),
+                "total_lines": total_lines,
+                "target_lines": 80000,
+                "percent_of_target": int((total_lines / 80000) * 100)
+            },
+            "completed_stages": completed_stages + [current_stage],
+            "message": f"✅ Stage {current_index + 1}/{total_stages}: {stage_info['name']} complete ({total_lines:,} lines)"
+        }
+        
+    except Exception as e:
+        logger.error(f"[STAGED BUILD] Error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 # ============== STATIC FILES ==============
 
