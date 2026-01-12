@@ -2219,10 +2219,11 @@ const DocumentStudio = ({ onBack }) => {
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 placeholder={`Describe your ${documentType}...`}
-                className="flex-1 bg-white/5 border-white/10"
+                className="flex-1 bg-white/5 border-white/10 h-11 text-sm px-4"
+                style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}
                 onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
               />
-              <Button onClick={handleGenerate} disabled={loading} className="bg-cyan-600 hover:bg-cyan-700">
+              <Button onClick={handleGenerate} disabled={loading} className="bg-cyan-600 hover:bg-cyan-700 h-11 px-5">
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
               </Button>
             </div>
