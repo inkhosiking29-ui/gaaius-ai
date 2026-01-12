@@ -535,30 +535,203 @@ class GAAIUSAPITester:
         
         return session_success and chat_success
 
+    def test_build_platform_status(self):
+        """Test GAAIUS BUILD BRAIN v2.0 platform status endpoint"""
+        success, response = self.run_test(
+            "Build Platform Status",
+            "GET",
+            "build/platform-status",
+            200
+        )
+        
+        if success:
+            version = response.get('version', 'Unknown')
+            print(f"   Platform Version: {version}")
+            if version == "2.0.0":
+                print("   ✅ Correct version 2.0.0 returned")
+            else:
+                print(f"   ⚠️  Expected version 2.0.0, got {version}")
+            print(f"   Status: {response.get('status', 'Unknown')}")
+        return success
+
+    def test_build_init(self):
+        """Test GAAIUS BUILD platform initialization"""
+        success, response = self.run_test(
+            "Build Platform Init",
+            "GET",
+            "build/init",
+            200
+        )
+        
+        if success:
+            print(f"   Platform Info: {response.get('platform', 'Unknown')}")
+            print(f"   Features: {len(response.get('features', []))} available")
+        return success
+
+    def test_build_generate_crypto_dashboard(self):
+        """Test build generation with crypto dashboard prompt"""
+        success, response = self.run_test(
+            "Build Generate (Crypto Dashboard)",
+            "POST",
+            "build/generate",
+            200,
+            data={
+                "prompt": "Build a crypto dashboard",
+                "current_code": "",
+                "use_blueprint": True
+            },
+            timeout=90
+        )
+        
+        if success:
+            code = response.get('code', '')
+            quality_score = response.get('quality_score', 0)
+            code_length = len(code)
+            
+            print(f"   Generated code length: {code_length} chars")
+            print(f"   Quality score: {quality_score}")
+            print(f"   Model used: {response.get('model_used', 'Unknown')}")
+            
+            # Check requirements from review request
+            if quality_score > 70:
+                print("   ✅ Quality score > 70")
+            else:
+                print(f"   ❌ Quality score {quality_score} <= 70")
+                
+            if code_length > 4000:
+                print("   ✅ Code length > 4000 chars")
+            else:
+                print(f"   ❌ Code length {code_length} <= 4000 chars")
+                
+            if code:
+                print(f"   Code preview: {code[:150]}...")
+        return success
+
+    def test_build_component_button(self):
+        """Test component library button generation"""
+        success, response = self.run_test(
+            "Build Component (Button)",
+            "GET",
+            "build/component/button?label=Test&variant=primary",
+            200
+        )
+        
+        if success:
+            html = response.get('html', '')
+            print(f"   Generated HTML length: {len(html)} chars")
+            if 'button' in html.lower() and 'test' in html:
+                print("   ✅ Button HTML contains expected elements")
+            else:
+                print("   ⚠️  Button HTML may not contain expected elements")
+            print(f"   HTML preview: {html[:100]}...")
+        return success
+
+    def test_build_layout_grid(self):
+        """Test layout engine grid generation"""
+        success, response = self.run_test(
+            "Build Layout (Grid)",
+            "POST",
+            "build/layout",
+            200,
+            data={
+                "type": "grid",
+                "columns": 3,
+                "items": ["Card 1", "Card 2", "Card 3"]
+            }
+        )
+        
+        if success:
+            html = response.get('html', '')
+            layout_type = response.get('type', '')
+            print(f"   Generated layout type: {layout_type}")
+            print(f"   HTML length: {len(html)} chars")
+            if 'grid' in html.lower() and 'card 1' in html:
+                print("   ✅ Grid layout contains expected elements")
+            else:
+                print("   ⚠️  Grid layout may not contain expected elements")
+            print(f"   HTML preview: {html[:100]}...")
+        return success
+
+    def test_build_ide_config(self):
+        """Test IDE configuration endpoint"""
+        success, response = self.run_test(
+            "Build IDE Config",
+            "GET",
+            "build/ide-config",
+            200
+        )
+        
+        if success:
+            print(f"   IDE Config keys: {list(response.keys())}")
+            if 'monaco' in response or 'editor' in response or 'theme' in response:
+                print("   ✅ Monaco Editor configuration returned")
+            else:
+                print("   ⚠️  Monaco Editor configuration may be missing")
+        return success
+
+    def test_build_validate_schema(self):
+        """Test schema validation endpoint"""
+        success, response = self.run_test(
+            "Build Validate Schema",
+            "POST",
+            "build/validate-schema",
+            200,
+            data={
+                "type": "blueprint",
+                "content": {
+                    "app_name": "Test",
+                    "app_type": "dashboard",
+                    "platform": ["web"],
+                    "pages": [{"name": "Home", "components": ["Hero"]}],
+                    "features": ["auth"]
+                }
+            }
+        )
+        
+        if success:
+            is_valid = response.get('valid', False)
+            errors = response.get('errors', [])
+            print(f"   Schema valid: {is_valid}")
+            print(f"   Validation errors: {len(errors)}")
+            if is_valid:
+                print("   ✅ Blueprint schema validation passed")
+            else:
+                print(f"   ❌ Blueprint schema validation failed: {errors}")
+        return success
+
     def run_requested_tests(self):
-        """Run the specific tests requested in the review"""
-        print("🚀 Starting GAAIUS AI Backend API Tests - Review Request")
+        """Run the GAAIUS BUILD BRAIN v2.0 tests requested in the review"""
+        print("🚀 Starting GAAIUS BUILD BRAIN v2.0 API Tests - Review Request")
         print(f"🌐 Testing against: {self.base_url}")
         print("=" * 60)
 
-        # Test the 4 specific endpoints requested
-        print("\n🔍 Testing Requested Endpoints...")
+        # Test the 7 specific GAAIUS BUILD BRAIN v2.0 endpoints requested
+        print("\n🔍 Testing GAAIUS BUILD BRAIN v2.0 Endpoints...")
         
-        # 1. Health endpoint
-        self.test_health_check()
+        # 1. GET /api/build/platform-status
+        self.test_build_platform_status()
         
-        # 2. Document generation
-        self.test_document_generation()
+        # 2. GET /api/build/init
+        self.test_build_init()
         
-        # 3. Build generation  
-        self.test_build_generate()
+        # 3. POST /api/build/generate (crypto dashboard)
+        self.test_build_generate_crypto_dashboard()
         
-        # 4. Chat flow (session + chat)
-        self.test_chat_flow()
+        # 4. GET /api/build/component/button
+        self.test_build_component_button()
+        
+        # 5. POST /api/build/layout
+        self.test_build_layout_grid()
+        
+        # 6. GET /api/build/ide-config
+        self.test_build_ide_config()
+        
+        # 7. POST /api/build/validate-schema
+        self.test_build_validate_schema()
 
         # Print summary
         print("\n" + "=" * 60)
-        print("📊 TEST SUMMARY")
+        print("📊 GAAIUS BUILD BRAIN v2.0 TEST SUMMARY")
         print("=" * 60)
         print(f"Total Tests: {self.tests_run}")
         print(f"Passed: {self.tests_passed}")
