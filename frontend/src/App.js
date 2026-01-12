@@ -504,6 +504,8 @@ const BuildPage = ({ showSidebar = false, navigate, user, showAuth, showPro, sho
   const [chatHistory, setChatHistory] = useState([]);
   const [generatedImages, setGeneratedImages] = useState([]);
   const [activeTab, setActiveTab] = useState("chat");
+  const [previewKey, setPreviewKey] = useState(0); // For forcing preview refresh
+  const [buildStage, setBuildStage] = useState(null); // Current build stage for staged building
   const nav = useNavigate();
   
   // NEW: Multi-file project support - ENTERPRISE STRUCTURE
