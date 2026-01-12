@@ -2210,6 +2210,144 @@ IMPORTANT:
         logger.error(f"Build generate-full error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+# ============== GAAIUS BUILD BRAIN v2.0 API ==============
+# Advanced platform capabilities
+
+# Initialize platform instance
+gaaius_platform = GAIUSBuildPlatform()
+
+@api_router.get("/build/platform-status")
+async def get_platform_status():
+    """Get GAAIUS BUILD BRAIN v2.0 platform status"""
+    return gaaius_platform.get_platform_status()
+
+@api_router.post("/build/orchestrate")
+async def orchestrate_build(data: dict, user = Depends(get_current_user)):
+    """AI-powered build orchestration pipeline"""
+    try:
+        prompt = data.get("prompt", "")
+        config = data.get("config", None)
+        
+        result = gaaius_platform.create_project(prompt, config)
+        return result
+    except Exception as e:
+        logger.error(f"Orchestration error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/build/validate-code")
+async def validate_code(data: dict):
+    """Validate generated code against blueprint and quality standards"""
+    try:
+        code = data.get("code", "")
+        blueprint = data.get("blueprint", {})
+        
+        result = quality_gate_v2(code, blueprint)
+        return result
+    except Exception as e:
+        logger.error(f"Validation error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/build/export-project")
+async def export_project(data: dict, user = Depends(get_current_user)):
+    """Export project structure from blueprint"""
+    try:
+        blueprint = data.get("blueprint", {})
+        result = gaaius_platform.export_project(blueprint)
+        return result
+    except Exception as e:
+        logger.error(f"Export error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/build/component/{component_type}")
+async def get_component(component_type: str, label: str = "Button", variant: str = "primary", size: str = "md"):
+    """Get pre-built UI component HTML"""
+    try:
+        components = ComponentLibrary()
+        
+        if component_type == "button":
+            return {"html": components.button(label, variant, size)}
+        elif component_type == "card":
+            return {"html": components.card(f"<p>Card content</p>", label)}
+        elif component_type == "input":
+            return {"html": components.input_field(label)}
+        elif component_type == "toast":
+            return {"html": components.toast(label, variant)}
+        else:
+            return {"error": f"Unknown component type: {component_type}"}
+    except Exception as e:
+        logger.error(f"Component error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/build/layout")
+async def generate_layout(data: dict):
+    """Generate responsive layout HTML"""
+    try:
+        layout_type = data.get("type", "grid")
+        columns = data.get("columns", 2)
+        gap = data.get("gap", "6")
+        items = data.get("items", [])
+        
+        layout = LayoutEngine()
+        
+        if layout_type == "grid":
+            html = layout.grid(columns, gap, items)
+        elif layout_type == "flexbox":
+            direction = data.get("direction", "row")
+            justify = data.get("justify", "between")
+            html = layout.flexbox(direction, justify, items)
+        elif layout_type == "container":
+            width = data.get("width", "7xl")
+            content = data.get("content", "")
+            html = layout.container(width, gap, content)
+        else:
+            return {"error": f"Unknown layout type: {layout_type}"}
+        
+        return {"html": html, "type": layout_type}
+    except Exception as e:
+        logger.error(f"Layout error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/build/ide-config")
+async def get_ide_config():
+    """Get Monaco Editor and IDE configuration"""
+    try:
+        ide = IDEInfrastructure()
+        return ide.get_editor_config()
+    except Exception as e:
+        logger.error(f"IDE config error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/build/validate-schema")
+async def validate_schema(data: dict):
+    """Validate blueprint or HTML schema"""
+    try:
+        validation_type = data.get("type", "blueprint")
+        content = data.get("content", {})
+        
+        if validation_type == "blueprint":
+            is_valid, errors = SchemaValidator.validate_blueprint(content)
+        elif validation_type == "html":
+            is_valid, errors = SchemaValidator.validate_html(content)
+        else:
+            return {"error": f"Unknown validation type: {validation_type}"}
+        
+        return {
+            "valid": is_valid,
+            "errors": errors
+        }
+    except Exception as e:
+        logger.error(f"Schema validation error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/build/init")
+async def init_gaaius_build():
+    """Initialize and get GAAIUS BUILD platform info"""
+    try:
+        return initialize_gaaius_build()
+    except Exception as e:
+        logger.error(f"Init error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 # ============== STATIC FILES ==============
 
 @api_router.get("/static/{filename}")
