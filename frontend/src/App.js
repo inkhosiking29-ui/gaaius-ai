@@ -1293,11 +1293,11 @@ ${combinedHtml}`;
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-3">
+                  <div className="space-y-5">
                     {chatHistory.map((msg, i) => (
-                      <div key={i} className={`p-3 rounded-xl text-sm ${msg.role === "user" ? "bg-orange-500/20 ml-4 border border-orange-500/20" : "bg-white/5 mr-4"}`}>
-                        <p className="text-xs text-muted-foreground mb-1">{msg.role === "user" ? "You" : "GAAIUS AI"}</p>
-                        <p className="whitespace-pre-wrap">{msg.content}</p>
+                      <div key={i} className={`p-4 rounded-xl text-sm ${msg.role === "user" ? "bg-orange-500/20 ml-4 border border-orange-500/20" : "bg-white/5 mr-4"}`}>
+                        <p className="text-xs text-muted-foreground mb-2">{msg.role === "user" ? "You" : "GAAIUS AI"}</p>
+                        <p className="whitespace-pre-wrap leading-relaxed" style={{ lineHeight: '1.8' }}>{msg.content}</p>
                         {msg.imageUrl && (
                           <div className="mt-2">
                             <img src={msg.imageUrl} alt="Generated" className="w-full rounded-lg border border-white/10" />
@@ -2080,11 +2080,11 @@ const DocumentStudio = ({ onBack }) => {
                 </div>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-5">
                 {chatHistory.map((msg, i) => (
-                  <div key={i} className={`p-3 rounded-xl text-sm ${msg.role === "user" ? "bg-cyan-500/20 ml-4 border border-cyan-500/20" : "bg-white/5 mr-4"}`}>
-                    <p className="text-xs text-muted-foreground mb-1">{msg.role === "user" ? "You" : "GAAIUS AI"}</p>
-                    {msg.content}
+                  <div key={i} className={`p-4 rounded-xl text-sm ${msg.role === "user" ? "bg-cyan-500/20 ml-4 border border-cyan-500/20" : "bg-white/5 mr-4"}`}>
+                    <p className="text-xs text-muted-foreground mb-2">{msg.role === "user" ? "You" : "GAAIUS AI"}</p>
+                    <p className="whitespace-pre-wrap leading-relaxed" style={{ lineHeight: '1.8' }}>{msg.content}</p>
                   </div>
                 ))}
               </div>
