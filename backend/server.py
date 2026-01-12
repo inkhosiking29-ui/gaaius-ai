@@ -2384,7 +2384,7 @@ def quality_check(html_code):
 
 @api_router.post("/build/generate")
 async def build_generate(data: dict, user = Depends(get_current_user)):
-    """GAAIUS BUILD BRAIN v2.0 - Blueprint-First Platform Assembler"""
+    """GAAIUS BUILD BRAIN v2.0 - Blueprint-First Platform Assembler - ULTRA QUALITY"""
     try:
         raw_prompt = data.get("prompt", "")
         current_code = data.get("current_code", "")
@@ -2403,35 +2403,39 @@ async def build_generate(data: dict, user = Depends(get_current_user)):
                 blueprint.get('app_name', 'MyApp')
             )
         
-        # STEP 3: Compile user prompt into detailed spec
+        # STEP 3: Compile user prompt into ULTRA-detailed spec
         compiled_prompt = compile_user_prompt(raw_prompt)
         
-        # STEP 4: Build with enhanced system prompt
+        # STEP 4: Build with ULTRA-enhanced system prompt
         messages = [
-            {"role": "system", "content": GAAIUS_BUILD_PROMPT_V2},
+            {"role": "system", "content": GAAIUS_SYSTEM_PROMPT},
         ]
         
         # Include blueprint context
         blueprint_context = f"""
-APP BLUEPRINT:
-- Name: {blueprint.get('app_name', 'MyApp')}
-- Type: {blueprint.get('app_type', 'custom')}
+══════════════════════════════════════════════════════════════
+APP BLUEPRINT (Use this as your guide):
+══════════════════════════════════════════════════════════════
+- App Name: {blueprint.get('app_name', 'MyApp')}
+- App Type: {blueprint.get('app_type', 'custom')}
 - Template: {blueprint.get('template_name', 'Custom')}
-- Pages: {', '.join([p['name'] for p in blueprint.get('pages', [])])}
-- Features: {', '.join(blueprint.get('features', []))}
+- Pages to Build: {', '.join([p['name'] for p in blueprint.get('pages', [])])}
+- Required Features: {', '.join(blueprint.get('features', []))}
 - Theme: {blueprint.get('theme', 'dark-modern')}
+- UI Framework: gaaius-ui (Tailwind-based)
+══════════════════════════════════════════════════════════════
 """
         
         if current_code and len(current_code) > 100:
-            messages.append({"role": "user", "content": f"{blueprint_context}\n\nCURRENT CODE:\n{current_code}\n\nUPDATE REQUEST:\n{compiled_prompt}\n\nReturn the complete updated HTML file."})
+            messages.append({"role": "user", "content": f"{blueprint_context}\n\nCURRENT CODE TO UPDATE:\n{current_code[:4000]}\n\n{compiled_prompt}\n\nRETURN: Complete updated HTML file. Start with <!DOCTYPE html>."})
         else:
-            messages.append({"role": "user", "content": f"{blueprint_context}\n\nBUILD REQUEST:\n{compiled_prompt}"})
+            messages.append({"role": "user", "content": f"{blueprint_context}\n\n{compiled_prompt}"})
         
-        # STEP 5: Generate code
+        # STEP 5: Generate code with higher creativity for better designs
         completion = groq_client.chat.completions.create(
             model="llama-3.3-70b-versatile",
             messages=messages,
-            temperature=0.4,
+            temperature=0.6,  # Higher temperature for more creative designs
             max_tokens=8000
         )
         
@@ -2456,34 +2460,59 @@ APP BLUEPRINT:
         # STEP 6: Enhanced Quality Gate
         quality = quality_gate_v2(code, blueprint)
         
-        # STEP 7: Auto-regenerate if quality too low
-        if not quality["passed"] and quality["score"] < 60:
-            logger.info(f"Quality score {quality['score']} too low, regenerating with stricter requirements...")
+        # STEP 7: Auto-regenerate if quality too low (more aggressive threshold)
+        if not quality["passed"] or quality["score"] < 75 or len(code) < 4000:
+            logger.info(f"Quality score {quality['score']} or code length {len(code)} below threshold, regenerating...")
             
             issues_text = ', '.join([i['msg'] for i in quality.get('issues', [])])
-            regenerate_prompt = f"""{compiled_prompt}
+            regenerate_prompt = f"""
+══════════════════════════════════════════════════════════════
+QUALITY FAILURE - REGENERATION REQUIRED
+══════════════════════════════════════════════════════════════
 
-CRITICAL QUALITY REQUIREMENTS (Previous generation scored {quality['score']}/100):
-Issues to fix: {issues_text}
+Previous generation scored only {quality['score']}/100 with {len(code)} characters.
+Issues found: {issues_text}
 
-MANDATORY FIXES:
-1. Include Tailwind CSS CDN
-2. Add proper semantic HTML structure (nav, header, main, aside, footer)
-3. Use responsive classes (sm:, md:, lg:, xl:)
-4. Add Lucide icons (include script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js")
-5. Use proper spacing (p-4, p-6, gap-4, etc.)
-6. Add hover states and smooth transitions
-7. Generate at least 3000 characters of code
-8. Include real content, not placeholders
+{compiled_prompt}
 
-Generate a COMPLETE, PRODUCTION-READY implementation following the blueprint."""
+══════════════════════════════════════════════════════════════
+CRITICAL REQUIREMENTS FOR THIS REGENERATION:
+══════════════════════════════════════════════════════════════
 
-            messages[-1] = {"role": "user", "content": regenerate_prompt}
+1. MANDATORY INCLUSIONS:
+   - <!DOCTYPE html> at the start
+   - Tailwind CSS CDN: <script src="https://cdn.tailwindcss.com"></script>
+   - Google Fonts: <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+   - Lucide Icons: <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+   - At the end: <script>lucide.createIcons();</script>
+
+2. MINIMUM CODE REQUIREMENTS:
+   - At least 6000 characters of HTML
+   - At least 3 major sections (nav, hero, content, footer)
+   - At least 10 different Lucide icons (data-lucide="icon-name")
+   - At least 3 images from picsum.photos
+
+3. DESIGN REQUIREMENTS:
+   - Professional dark theme (bg-[#0a0a0a] or bg-gray-950)
+   - Proper spacing (p-6, px-4, py-8, gap-6)
+   - Responsive breakpoints (sm:, md:, lg:, xl:)
+   - Hover effects (hover:bg-white/10, hover:text-white)
+   - Transitions (transition, duration-300)
+
+4. CONTENT REQUIREMENTS:
+   - Real, meaningful text (no lorem ipsum)
+   - Descriptive headings and subheadings
+   - Realistic data and numbers
+
+OUTPUT: Complete, production-ready HTML. Start with <!DOCTYPE html> and end with </html>.
+NO MARKDOWN. NO EXPLANATIONS. JUST CODE."""
+
+            messages[-1] = {"role": "user", "content": f"{blueprint_context}\n{regenerate_prompt}"}
             
             completion = groq_client.chat.completions.create(
                 model="llama-3.3-70b-versatile",
                 messages=messages,
-                temperature=0.3,
+                temperature=0.5,  # Slightly lower for more focused output
                 max_tokens=8000
             )
             
@@ -2494,15 +2523,24 @@ Generate a COMPLETE, PRODUCTION-READY implementation following the blueprint."""
                     code = code_match.group(1)
             code = code.strip()
             
+            # Clean up again
+            if not code.lower().startswith('<!doctype'):
+                html_start = code.lower().find('<!doctype')
+                if html_start == -1:
+                    html_start = code.lower().find('<html')
+                if html_start > 0:
+                    code = code[html_start:]
+            
             quality = quality_gate_v2(code, blueprint)
         
         return {
             "code": code,
-            "model_used": "Groq Llama 3.3 (GAAIUS BUILD BRAIN v2)",
+            "model_used": "Groq Llama 3.3 (GAAIUS BUILD BRAIN v2.0 ULTRA)",
             "quality_score": quality["score"],
             "quality_passed": quality["passed"],
             "quality_checks": quality.get("checks_passed", []),
             "quality_issues": quality.get("issues", []),
+            "code_length": len(code),
             "blueprint": {
                 "app_name": blueprint.get("app_name"),
                 "template": blueprint.get("template_name"),
