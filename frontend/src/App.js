@@ -2702,95 +2702,125 @@ const MainApp = () => {
 // Sidebar Component
 const Sidebar = ({ mode, setMode, sessions, currentSession, setCurrentSession, setSidebarOpen, sidebarOpen, createSession, deleteSession, navigate, user, showAuth, showPro, showProfile, logout }) => {
   return (
-    <aside className={`fixed md:relative z-50 h-full w-72 glass border-r border-white/10 flex flex-col transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`} data-testid="sidebar">
-      {/* Logo */}
-      <div className="p-6 border-b border-white/10">
-        <h1 className="font-secondary text-2xl font-bold">GAAIUS AI</h1>
+    <aside className={`fixed md:relative z-50 h-full w-56 glass border-r border-white/10 flex flex-col transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`} data-testid="sidebar">
+      {/* Logo - Compact */}
+      <div className="px-3 py-3 border-b border-white/10">
+        <h1 className="font-secondary text-lg font-bold">GAAIUS</h1>
+        <p className="text-[10px] text-muted-foreground -mt-0.5">AI FROM GAAIUS AI</p>
       </div>
 
-      {/* Mode Selector */}
-      <div className="p-4 border-b border-white/10">
-        <p className="font-mono text-xs text-muted-foreground uppercase mb-3">Mode</p>
-        <div className="grid grid-cols-5 gap-1">
-          {Object.entries(MODES).map(([key, config]) => {
+      {/* Mode Selector - Reorganized Layout */}
+      <div className="px-3 py-2 border-b border-white/10">
+        <p className="font-mono text-[10px] text-muted-foreground uppercase mb-2">Modes</p>
+        {/* Row 1: Chat + Image */}
+        <div className="flex gap-1 mb-1">
+          {["chat", "image"].map((key) => {
+            const config = MODES[key];
             const Icon = config.icon;
             return (
-              <button key={key} onClick={() => setMode(key)} className={`p-2 rounded-lg transition-all ${mode === key ? `${config.bgColor} ${config.borderColor} border` : "hover:bg-white/5"}`} data-testid={`mode-${key}`}>
-                <Icon className={`w-4 h-4 mx-auto ${mode === key ? config.color : "text-muted-foreground"}`} />
+              <button key={key} onClick={() => setMode(key)} className={`flex-1 p-1.5 rounded-lg transition-all flex items-center justify-center gap-1 ${mode === key ? `${config.bgColor} ${config.borderColor} border` : "hover:bg-white/5"}`} data-testid={`mode-${key}`}>
+                <Icon className={`w-3.5 h-3.5 ${mode === key ? config.color : "text-muted-foreground"}`} />
+                <span className={`text-[10px] ${mode === key ? config.color : "text-muted-foreground"}`}>{config.label}</span>
+              </button>
+            );
+          })}
+        </div>
+        {/* Row 2: Video */}
+        <div className="flex gap-1 mb-1">
+          {["video"].map((key) => {
+            const config = MODES[key];
+            const Icon = config.icon;
+            return (
+              <button key={key} onClick={() => setMode(key)} className={`flex-1 p-1.5 rounded-lg transition-all flex items-center justify-center gap-1 ${mode === key ? `${config.bgColor} ${config.borderColor} border` : "hover:bg-white/5"}`} data-testid={`mode-${key}`}>
+                <Icon className={`w-3.5 h-3.5 ${mode === key ? config.color : "text-muted-foreground"}`} />
+                <span className={`text-[10px] ${mode === key ? config.color : "text-muted-foreground"}`}>{config.label}</span>
+              </button>
+            );
+          })}
+        </div>
+        {/* Row 3: Audio + File */}
+        <div className="flex gap-1">
+          {["audio", "file"].map((key) => {
+            const config = MODES[key];
+            const Icon = config.icon;
+            return (
+              <button key={key} onClick={() => setMode(key)} className={`flex-1 p-1.5 rounded-lg transition-all flex items-center justify-center gap-1 ${mode === key ? `${config.bgColor} ${config.borderColor} border` : "hover:bg-white/5"}`} data-testid={`mode-${key}`}>
+                <Icon className={`w-3.5 h-3.5 ${mode === key ? config.color : "text-muted-foreground"}`} />
+                <span className={`text-[10px] ${mode === key ? config.color : "text-muted-foreground"}`}>{config.label}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Navigation */}
-      <div className="p-4 border-b border-white/10">
-        <p className="font-mono text-xs text-muted-foreground uppercase mb-2">Tools</p>
-        <div className="space-y-1">
-          <button onClick={() => navigate("/projects")} className="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 text-left">
-            <FolderOpen className="w-4 h-4 text-muted-foreground" /><span className="text-sm">Projects</span>
+      {/* Navigation - Compact */}
+      <div className="px-3 py-2 border-b border-white/10">
+        <p className="font-mono text-[10px] text-muted-foreground uppercase mb-1">Tools</p>
+        <div className="space-y-0.5">
+          <button onClick={() => navigate("/projects")} className="w-full flex items-center gap-2 p-1.5 rounded-lg hover:bg-white/5 text-left">
+            <FolderOpen className="w-3.5 h-3.5 text-muted-foreground" /><span className="text-xs">Projects</span>
           </button>
-          <button onClick={() => navigate("/build")} className="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 text-left">
-            <Hammer className="w-4 h-4 text-orange-400" /><span className="text-sm">AI Builder</span>
+          <button onClick={() => navigate("/build")} className="w-full flex items-center gap-2 p-1.5 rounded-lg hover:bg-white/5 text-left">
+            <Hammer className="w-3.5 h-3.5 text-orange-400" /><span className="text-xs">AI Builder</span>
           </button>
-          <button onClick={() => navigate("/documents")} className="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 text-left">
-            <FileCode className="w-4 h-4 text-cyan-400" /><span className="text-sm">AI Document Studio</span>
+          <button onClick={() => navigate("/documents")} className="w-full flex items-center gap-2 p-1.5 rounded-lg hover:bg-white/5 text-left">
+            <FileCode className="w-3.5 h-3.5 text-cyan-400" /><span className="text-xs">Document Studio</span>
           </button>
         </div>
       </div>
 
-      {/* Sessions */}
+      {/* Sessions - Compact */}
       <div className="flex-1 overflow-hidden flex flex-col">
-        <div className="p-4 flex items-center justify-between">
-          <p className="font-mono text-xs text-muted-foreground uppercase">Chats</p>
-          <Button size="sm" variant="ghost" onClick={createSession} className="h-6 w-6 p-0" data-testid="new-chat-btn">
-            <Plus className="w-4 h-4" />
+        <div className="px-3 py-2 flex items-center justify-between">
+          <p className="font-mono text-[10px] text-muted-foreground uppercase">Chats</p>
+          <Button size="sm" variant="ghost" onClick={createSession} className="h-5 w-5 p-0" data-testid="new-chat-btn">
+            <Plus className="w-3 h-3" />
           </Button>
         </div>
-        <ScrollArea className="flex-1 px-4">
+        <ScrollArea className="flex-1 px-3">
           {sessions.map(session => (
-            <div key={session.id} className={`group flex items-center gap-3 p-3 rounded-xl mb-2 cursor-pointer transition-all ${currentSession?.id === session.id ? "bg-primary/20 border border-primary/30" : "hover:bg-white/5"}`}
+            <div key={session.id} className={`group flex items-center gap-2 p-2 rounded-lg mb-1 cursor-pointer transition-all ${currentSession?.id === session.id ? "bg-primary/20 border border-primary/30" : "hover:bg-white/5"}`}
               onClick={() => { 
                 setCurrentSession(session); 
                 setSidebarOpen(false);
                 setMode("chat");
                 navigate("/");
               }} data-testid={`session-${session.id}`}>
-              <MessageSquare className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-              <span className="flex-1 truncate text-sm">{session.name}</span>
-              <button onClick={(e) => { e.stopPropagation(); deleteSession(session.id); }} className="opacity-0 group-hover:opacity-100 p-1 hover:bg-white/10 rounded flex-shrink-0" data-testid={`delete-session-${session.id}`}>
-                <Trash2 className="w-4 h-4 text-destructive" />
+              <MessageSquare className="w-3 h-3 text-muted-foreground flex-shrink-0" />
+              <span className="flex-1 truncate text-xs">{session.name}</span>
+              <button onClick={(e) => { e.stopPropagation(); deleteSession(session.id); }} className="opacity-0 group-hover:opacity-100 p-0.5 hover:bg-white/10 rounded flex-shrink-0" data-testid={`delete-session-${session.id}`}>
+                <Trash2 className="w-3 h-3 text-destructive" />
               </button>
             </div>
           ))}
         </ScrollArea>
       </div>
 
-      {/* User */}
-      <div className="p-4 border-t border-white/10">
+      {/* User - Compact */}
+      <div className="px-3 py-2 border-t border-white/10">
         {user ? (
-          <div className="glass-light rounded-xl p-3">
+          <div className="glass-light rounded-lg p-2">
             <div 
-              className="flex items-center gap-3 cursor-pointer hover:opacity-80"
+              className="flex items-center gap-2 cursor-pointer hover:opacity-80"
               onClick={showProfile}
             >
-              <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
-                <User className="w-4 h-4 text-primary" />
+              <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
+                <User className="w-3 h-3 text-primary" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium truncate">{user.name || user.email}</p>
-                {user.is_pro && <span className="text-xs text-yellow-400 flex items-center gap-1"><Crown className="w-3 h-3" /> Pro</span>}
+                <p className="text-xs font-medium truncate">{user.name || user.email}</p>
+                {user.is_pro && <span className="text-[10px] text-yellow-400 flex items-center gap-0.5"><Crown className="w-2.5 h-2.5" /> Pro</span>}
               </div>
             </div>
             {!user.is_pro && (
-              <Button size="sm" onClick={showPro} className="w-full mt-2 bg-yellow-500 hover:bg-yellow-600 text-black text-xs">
-                <Crown className="w-3 h-3 mr-1" /> Go Pro - $1
+              <Button size="sm" onClick={showPro} className="w-full mt-1.5 bg-yellow-500 hover:bg-yellow-600 text-black text-[10px] h-6">
+                <Crown className="w-2.5 h-2.5 mr-1" /> Go Pro
               </Button>
             )}
           </div>
         ) : (
-          <Button onClick={showAuth} className="w-full" variant="outline">
-            <User className="w-4 h-4 mr-2" /> Sign In
+          <Button onClick={showAuth} className="w-full h-7 text-xs" variant="outline">
+            <User className="w-3 h-3 mr-1" /> Sign In
           </Button>
         )}
       </div>
