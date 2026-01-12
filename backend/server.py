@@ -2797,6 +2797,303 @@ async def init_gaaius_build():
         logger.error(f"Init error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+# ============== GAAIUS PROJECT RUNTIME v1.0 ==============
+# Full-Stack Enterprise Project Scaffold Generator
+
+@api_router.post("/build/generate-runtime")
+async def build_generate_runtime(data: dict, user = Depends(get_current_user)):
+    """
+    GAAIUS PROJECT RUNTIME v1.0 - Full-Stack Enterprise Scaffold Generator
+    
+    Generates a complete enterprise-grade project scaffold with:
+    - React + Vite + TypeScript frontend
+    - Express + TypeScript backend  
+    - MongoDB integration
+    - Full component library
+    - Auth system
+    - API services
+    
+    This is the NEW DEFAULT for GAAIUS AI Builder.
+    """
+    try:
+        raw_prompt = data.get("prompt", "")
+        existing_files = data.get("existing_files", {})  # For iterative building
+        template_key = data.get("template", None)
+        is_iterative = data.get("is_iterative", False)  # True = modify existing project
+        
+        # STEP 1: Generate Blueprint from prompt
+        blueprint = generate_blueprint(raw_prompt, template_key)
+        app_name = blueprint.get("app_name", "My App")
+        app_type = blueprint.get("app_type", "custom")
+        
+        logger.info(f"[RUNTIME] Generating project: {app_name} ({app_type})")
+        
+        # STEP 2: For iterative builds, use AI to determine what to modify
+        if is_iterative and existing_files:
+            # Generate targeted modifications using AI
+            modification_prompt = f"""
+You are modifying an existing project. The user wants to: {raw_prompt}
+
+Current project structure has these files:
+{', '.join(existing_files.keys())}
+
+Determine which files need to be created or modified to fulfill the user's request.
+Return a JSON object with:
+- "files_to_modify": list of existing file paths that need changes
+- "files_to_create": list of new file paths needed
+- "modifications_description": brief description of changes
+
+Output ONLY valid JSON."""
+
+            completion = groq_client.chat.completions.create(
+                model="llama-3.3-70b-versatile",
+                messages=[
+                    {"role": "system", "content": "You are a senior full-stack developer analyzing project modifications."},
+                    {"role": "user", "content": modification_prompt}
+                ],
+                temperature=0.3,
+                max_tokens=2000
+            )
+            
+            try:
+                mod_response = completion.choices[0].message.content.strip()
+                if "```" in mod_response:
+                    mod_response = re.search(r'```(?:json)?\n?([\s\S]*?)```', mod_response).group(1)
+                modifications = json.loads(mod_response)
+                logger.info(f"[RUNTIME] Iterative build - modifying: {modifications.get('files_to_modify', [])}")
+            except:
+                modifications = {"files_to_modify": [], "files_to_create": []}
+        
+        # STEP 3: Generate the full project scaffold
+        project_files = gaaius_runtime.generate_project_scaffold(
+            app_name=app_name,
+            app_type=app_type,
+            blueprint=blueprint,
+            existing_files=existing_files if is_iterative else None
+        )
+        
+        # STEP 4: For complex apps, enhance specific pages with AI-generated content
+        pages = blueprint.get("pages", [])
+        features = blueprint.get("features", [])
+        
+        if len(pages) > 3 or any(f in raw_prompt.lower() for f in ['youtube', 'spotify', 'netflix', 'twitter', 'instagram', 'amazon', 'dashboard', 'ecommerce']):
+            # This is a complex app - enhance the Dashboard with app-specific content
+            enhance_prompt = f"""
+You are generating a React TypeScript Dashboard page for "{app_name}" ({app_type}).
+
+Required features: {', '.join(features)}
+Pages in app: {', '.join([p.get('name', '') for p in pages])}
+
+Generate a COMPLETE Dashboard.tsx React component with:
+1. Imports from lucide-react and local components
+2. Stats cards relevant to this app type
+3. Charts/tables if applicable
+4. Quick actions
+5. Recent activity section
+6. Proper TypeScript types
+7. Tailwind CSS styling (dark theme)
+
+The component must be production-ready. Use only lucide-react for icons.
+Output ONLY the complete TypeScript React code, no markdown."""
+
+            try:
+                completion = groq_client.chat.completions.create(
+                    model="llama-3.3-70b-versatile",
+                    messages=[
+                        {"role": "system", "content": "You are an expert React TypeScript developer building enterprise dashboards."},
+                        {"role": "user", "content": enhance_prompt}
+                    ],
+                    temperature=0.5,
+                    max_tokens=4000
+                )
+                
+                enhanced_dashboard = completion.choices[0].message.content.strip()
+                if "```" in enhanced_dashboard:
+                    match = re.search(r'```(?:tsx|typescript|ts)?\n?([\s\S]*?)```', enhanced_dashboard)
+                    if match:
+                        enhanced_dashboard = match.group(1).strip()
+                
+                # Only use if it looks valid
+                if "export default" in enhanced_dashboard and "function" in enhanced_dashboard:
+                    project_files["frontend/src/pages/Dashboard.tsx"] = enhanced_dashboard
+                    logger.info("[RUNTIME] Enhanced Dashboard with AI-generated content")
+            except Exception as e:
+                logger.warning(f"[RUNTIME] Dashboard enhancement failed: {e}")
+        
+        # STEP 5: Calculate quality metrics
+        total_files = len(project_files)
+        total_lines = sum(content.count('\n') + 1 for content in project_files.values())
+        
+        # Categorize files
+        frontend_files = [f for f in project_files.keys() if f.startswith('frontend/')]
+        backend_files = [f for f in project_files.keys() if f.startswith('backend/')]
+        shared_files = [f for f in project_files.keys() if f.startswith('shared/')]
+        config_files = [f for f in project_files.keys() if f.startswith('config/')]
+        root_files = [f for f in project_files.keys() if '/' not in f]
+        
+        return {
+            "success": True,
+            "runtime_version": "1.0.0",
+            "project_files": project_files,
+            "blueprint": {
+                "app_name": app_name,
+                "app_type": app_type,
+                "template": blueprint.get("template_name", "custom"),
+                "pages": [p.get("name", "") for p in pages],
+                "features": features
+            },
+            "stats": {
+                "total_files": total_files,
+                "total_lines": total_lines,
+                "frontend_files": len(frontend_files),
+                "backend_files": len(backend_files),
+                "shared_files": len(shared_files),
+                "config_files": len(config_files),
+                "root_files": len(root_files)
+            },
+            "structure": {
+                "frontend": frontend_files,
+                "backend": backend_files,
+                "shared": shared_files,
+                "config": config_files,
+                "root": root_files
+            },
+            "message": f"🚀 {app_name} project generated with {total_files} files ({total_lines:,} lines of code)"
+        }
+        
+    except Exception as e:
+        logger.error(f"[RUNTIME] Generate error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/build/runtime-modify")
+async def runtime_modify_project(data: dict, user = Depends(get_current_user)):
+    """
+    Modify an existing GAAIUS PROJECT RUNTIME project.
+    Used for iterative building - add features, fix bugs, enhance components.
+    """
+    try:
+        prompt = data.get("prompt", "")
+        existing_files = data.get("existing_files", {})
+        target_files = data.get("target_files", [])  # Specific files to modify
+        
+        if not existing_files:
+            raise HTTPException(status_code=400, detail="No existing files provided")
+        
+        # Build context from target files or all files
+        files_context = ""
+        files_to_send = target_files if target_files else list(existing_files.keys())[:20]
+        
+        for filepath in files_to_send:
+            if filepath in existing_files:
+                content = existing_files[filepath]
+                # Truncate large files
+                if len(content) > 2000:
+                    content = content[:2000] + "\n... (truncated)"
+                files_context += f"\n=== {filepath} ===\n{content}\n"
+        
+        modification_prompt = f"""
+You are modifying an existing React + TypeScript + Express project.
+
+User request: {prompt}
+
+Current files:
+{files_context}
+
+Based on the user's request, generate the MODIFIED file contents.
+Return a JSON object where:
+- Keys are file paths (e.g., "frontend/src/pages/Dashboard.tsx")
+- Values are the COMPLETE new file contents
+
+IMPORTANT:
+- Only include files that need changes
+- Return COMPLETE file contents, not patches
+- Maintain TypeScript/React best practices
+- Keep the existing structure and patterns
+
+Output ONLY valid JSON with file paths and contents."""
+
+        completion = groq_client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            messages=[
+                {"role": "system", "content": "You are a senior full-stack developer modifying an enterprise project."},
+                {"role": "user", "content": modification_prompt}
+            ],
+            temperature=0.4,
+            max_tokens=8000
+        )
+        
+        response_text = completion.choices[0].message.content.strip()
+        
+        # Parse JSON response
+        if "```" in response_text:
+            match = re.search(r'```(?:json)?\n?([\s\S]*?)```', response_text)
+            if match:
+                response_text = match.group(1).strip()
+        
+        try:
+            modified_files = json.loads(response_text)
+        except json.JSONDecodeError:
+            # If not valid JSON, return error
+            raise HTTPException(status_code=500, detail="Failed to parse modification response")
+        
+        # Merge with existing files
+        updated_files = existing_files.copy()
+        updated_files.update(modified_files)
+        
+        return {
+            "success": True,
+            "modified_files": list(modified_files.keys()),
+            "project_files": updated_files,
+            "changes_count": len(modified_files),
+            "message": f"Modified {len(modified_files)} files based on your request"
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"[RUNTIME] Modify error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/build/runtime-status")
+async def get_runtime_status():
+    """Get GAAIUS PROJECT RUNTIME status and capabilities"""
+    return {
+        "name": "GAAIUS PROJECT RUNTIME",
+        "version": "1.0.0",
+        "status": "operational",
+        "capabilities": {
+            "frontend": ["React", "Vite", "TypeScript", "Tailwind CSS", "Zustand"],
+            "backend": ["Express", "TypeScript", "MongoDB", "JWT Auth"],
+            "features": [
+                "Enterprise folder structure",
+                "Full component library", 
+                "Authentication system",
+                "API services",
+                "State management",
+                "Type safety",
+                "Iterative building"
+            ]
+        },
+        "supported_app_types": [
+            "saas_dashboard",
+            "ecommerce",
+            "admin_panel",
+            "ai_tool",
+            "crypto_finance",
+            "social_media",
+            "blog",
+            "portfolio",
+            "landing_page",
+            "custom"
+        ],
+        "export_options": [
+            "web",
+            "electron (desktop)",
+            "capacitor (mobile)",
+            "tauri (desktop)"
+        ]
+    }
+
 # ============== STATIC FILES ==============
 
 @api_router.get("/static/{filename}")
