@@ -69,6 +69,9 @@ from gaaius_builder import (
     initialize_gaaius_build
 )
 
+# Import GAAIUS PROJECT RUNTIME v1.0 - Full-Stack Scaffold Generator
+from gaaius_runtime import gaaius_runtime, GaaiusProjectRuntime
+
 # Create the main app
 app = FastAPI()
 
