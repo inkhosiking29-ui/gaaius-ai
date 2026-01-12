@@ -1940,66 +1940,390 @@ OUTPUT REQUIREMENTS:
 9. Implement working JavaScript for interactivity"""
 
 def compile_user_prompt(raw_prompt):
-    """PROMPT COMPILER - Converts vague user input into detailed spec"""
+    """PROMPT COMPILER - Converts vague user input into ultra-detailed spec"""
     
     prompt_lower = raw_prompt.lower()
     
-    # Detect app type and expand
+    # Ultra-detailed app expansions for production quality
     app_expansions = {
-        "youtube": "modern video streaming platform with: dark theme, sidebar navigation (Home, Trending, Subscriptions, Library), top navbar with search bar and user avatar, main content area with video grid (thumbnails, titles, channel names, view counts, timestamps), video player page, comments section, related videos sidebar, channel pages, responsive design",
-        "spotify": "music streaming application with: dark theme (#121212), left sidebar (Home, Search, Library, Playlists), top bar with navigation and user menu, main content area with album grids, artist pages, playlist views, bottom player bar (album art, play/pause/skip controls, progress bar, volume), search with filters, responsive design",
-        "netflix": "video streaming service with: dark theme, top navbar (logo, navigation, search, notifications, profile), hero banner with featured content, horizontal scrolling content rows (Trending, Continue Watching, New Releases), hover preview cards with details, categories, responsive design",
-        "twitter": "social media platform with: light/dark theme toggle, left sidebar (Home, Explore, Notifications, Messages, Profile), main feed with tweets (avatar, username, content, images, engagement buttons), right sidebar (search, trends, who to follow), compose tweet modal, responsive design",
-        "instagram": "photo sharing app with: top navbar (logo, search, icons), stories row, main feed with posts (user info, image, like/comment/share buttons, caption), right sidebar with suggestions, profile pages with grid layout, bottom mobile navigation, responsive design",
-        "amazon": "e-commerce platform with: top navbar (logo, search bar, account, cart), category navigation, hero carousel, product grids with cards (image, title, rating, price, Prime badge), filters sidebar, product detail pages, cart functionality, responsive design",
-        "dashboard": "admin dashboard with: sidebar navigation (collapsible), top header (search, notifications, profile), main content with stat cards, charts (line, bar, pie), data tables with sorting/filtering, activity feed, responsive grid layout",
-        "landing": "modern landing page with: navbar (logo, links, CTA button), hero section (headline, subheadline, CTA, image), features section (icon cards), testimonials, pricing table, FAQ accordion, footer, smooth scroll animations",
-        "portfolio": "portfolio website with: navbar (name, links), hero with introduction, about section, skills/tech stack, projects gallery with hover effects, testimonials, contact form, social links, responsive design",
-        "blog": "blog platform with: navbar (logo, categories, search), featured post hero, post grid with cards (image, category, title, excerpt, date), sidebar (about, categories, tags, newsletter), single post view, comments, responsive design",
-        "chat": "messaging application with: sidebar with conversation list, main chat area with message bubbles, message input with emoji/attachment support, user presence indicators, search conversations, responsive design"
+        "youtube": """YOUTUBE-STYLE VIDEO STREAMING PLATFORM
+        
+LAYOUT: Dark theme (#0f0f0f background)
+- Fixed sidebar (240px) with: Logo, Home, Explore, Shorts, Subscriptions, Library sections with icons
+- Top header: Hamburger menu, centered search bar with mic icon, Create/Notifications/Avatar icons
+- Main content: Video grid (4 columns on desktop, responsive down to 1)
+
+VIDEO CARDS (each card):
+- 16:9 thumbnail image (picsum.photos/320/180)
+- Duration badge (bottom right of thumbnail)
+- Channel avatar (32px circle)
+- Title (2 lines max, font-medium)
+- Channel name (text-sm text-white/60)
+- Views + timestamp (text-sm text-white/40)
+- Three-dot menu on hover
+
+HEADER FEATURES:
+- Search bar with rounded-full bg, magnifying glass icon, mic icon
+- Notification bell with badge
+- Create button (+) icon
+- User avatar dropdown""",
+
+        "spotify": """SPOTIFY-STYLE MUSIC STREAMING APP
+
+LAYOUT: Deep dark theme (#121212 bg, #1DB954 accent)
+- Left sidebar (240px): Logo, Home/Search/Library nav, Playlist list with covers
+- Top bar: Back/Forward nav arrows, User dropdown
+- Main content: Scrollable with sticky header
+- Bottom player bar (fixed): Track info, controls, progress, volume
+
+SIDEBAR:
+- Spotify logo in green
+- Navigation items with icons
+- "Your Library" section
+- Playlist items with album covers (40px squares)
+- Create Playlist + Liked Songs
+
+MAIN CONTENT:
+- "Good Evening/Morning" greeting
+- Recently played (horizontal scroll)
+- Made for You section
+- Album/playlist cards with hover play button overlay
+
+PLAYER BAR:
+- Left: Album art (56px), track name, artist
+- Center: Shuffle, Previous, Play/Pause circle, Next, Repeat
+- Progress bar with time
+- Right: Lyrics, Queue, Devices, Volume slider""",
+
+        "netflix": """NETFLIX-STYLE STREAMING SERVICE
+
+LAYOUT: Pure black background (#141414)
+- Top nav: Logo, Browse dropdown, Search, Notifications, Profile
+- Hero banner (80vh): Featured content with gradient overlay
+- Content rows: Horizontal scrolling carousels
+
+HERO SECTION:
+- Full-width background image
+- Gradient overlay (left-to-right black to transparent)
+- Content title (large, bold)
+- Match percentage + year + rating badge
+- Description (2-3 lines)
+- Play + More Info buttons
+
+CONTENT ROWS:
+- Row title (text-lg font-semibold)
+- Horizontal scroll with snap
+- Cards that expand on hover showing details
+- Categories: Trending, Continue Watching, New Releases, Top 10, etc.
+
+CARDS:
+- Aspect ratio 16:9
+- Hover: Scale up, show more info
+- Progress bar if "Continue Watching\"""",
+
+        "twitter": """TWITTER/X-STYLE SOCIAL PLATFORM
+
+LAYOUT: Option for light/dark theme
+- Left sidebar: Logo, nav (Home, Explore, Notifications, Messages, Lists, Bookmarks, Profile), Tweet button
+- Main feed (600px centered): Header tabs, tweets list
+- Right sidebar: Search, Trends, Who to follow
+
+TWEET COMPONENT:
+- User avatar (48px)
+- User info: Name (bold), @handle, · timestamp
+- Tweet text
+- Media attachment (if any)
+- Action bar: Reply, Retweet, Like, Views, Share (with counts)
+- Hover states on actions
+
+COMPOSE TWEET:
+- Avatar + "What's happening?" placeholder
+- Media/GIF/Poll/Emoji/Schedule icons
+- Character count circle
+- Tweet button (primary color)
+
+RIGHT SIDEBAR:
+- Search bar (rounded-full)
+- "What's happening" trends section
+- "Who to follow" suggestions with Follow buttons""",
+
+        "instagram": """INSTAGRAM-STYLE PHOTO SHARING APP
+
+LAYOUT: White/light theme (or dark mode)
+- Top navbar: Logo, Search bar, icons (Home, Messenger, New Post, Explore, Activity, Profile)
+- Stories bar: Horizontal scroll of story circles
+- Main feed: Post cards
+- Right sidebar (desktop): User profile card, Suggestions
+
+STORY CIRCLES:
+- 64px circles with gradient border ring
+- User avatar inside
+- Username below
+
+POST CARD:
+- Header: Avatar + Username + location + ... menu
+- Image (square or 4:5)
+- Actions: Heart, Comment, Share, Save icons
+- Like count
+- Caption with username bold
+- View all comments link
+- Timestamp
+
+MOBILE: Bottom navigation bar (Home, Search, Reels, Shop, Profile)""",
+
+        "amazon": """AMAZON-STYLE E-COMMERCE PLATFORM
+
+LAYOUT: Light theme with yellow/orange accents
+- Header: Logo, Location, Search bar (with category dropdown), Account, Orders, Cart
+- Category navigation bar
+- Hero carousel
+- Product grids
+
+HEADER:
+- Amazon smile logo
+- "Deliver to" with location
+- Full-width search with category select
+- "Hello, Sign in" + "Returns & Orders" + Cart with count
+
+PRODUCT CARDS:
+- Product image (white bg)
+- Product title (2 lines)
+- Star rating (5 stars + count)
+- Price (bold, larger) + original price strikethrough
+- Prime badge if applicable
+- "FREE Delivery" text
+
+CATEGORY SECTIONS:
+- Section header with "See more" link
+- 4-6 products per row
+- Horizontal scroll on mobile""",
+
+        "dashboard": """PROFESSIONAL ADMIN DASHBOARD
+
+LAYOUT: Dark theme
+- Collapsible sidebar (64px collapsed, 256px expanded)
+- Top header: Search, Notifications, User profile
+- Main: Grid of widgets/cards
+
+SIDEBAR:
+- App logo/icon
+- Navigation sections with icons
+- Active state indicator
+- Collapse toggle button
+
+STAT CARDS ROW:
+- 4 cards: Revenue, Users, Orders, Conversion
+- Icon + Label + Value + Change percentage
+- Colored icons (emerald, violet, cyan, amber)
+
+CHARTS SECTION:
+- Line chart placeholder (Area chart with gradient fill)
+- Bar chart placeholder
+- Proper axes labels
+
+DATA TABLE:
+- Sortable headers
+- Row hover states
+- Status badges (colored pills)
+- Action buttons per row
+
+ACTIVITY FEED:
+- Timeline with avatars
+- Action descriptions
+- Timestamps""",
+
+        "landing": """PROFESSIONAL SAAS LANDING PAGE
+
+SECTIONS:
+1. HERO: Centered headline (huge), subtext, CTA buttons, hero image/illustration
+2. LOGOS: "Trusted by" company logos row
+3. FEATURES: 3-column grid with icons, titles, descriptions
+4. HOW IT WORKS: 3 steps with numbers/icons
+5. TESTIMONIALS: Cards with quotes, avatars, names
+6. PRICING: 3 pricing tiers (Basic/Pro/Enterprise)
+7. FAQ: Accordion-style questions
+8. CTA: Final conversion section
+9. FOOTER: Logo, links columns, social, newsletter
+
+HERO:
+- Large heading with gradient text
+- Subheadline (text-xl text-white/70)
+- Two buttons: Primary CTA + Secondary "Learn more"
+- Dashboard mockup image or 3D illustration
+
+PRICING CARDS:
+- Most popular badge on middle card
+- Plan name + price
+- Feature list with check icons
+- CTA button""",
+
+        "portfolio": """DEVELOPER/DESIGNER PORTFOLIO
+
+SECTIONS:
+1. HERO: Name, title, short bio, social links, CTA
+2. ABOUT: Photo + longer bio + skills/tech stack
+3. PROJECTS: Grid of project cards with hover effects
+4. EXPERIENCE: Timeline or cards
+5. TESTIMONIALS: Client quotes
+6. CONTACT: Form or contact info
+7. FOOTER: Links + social
+
+HERO:
+- Large name with gradient or accent
+- Title/role
+- Animated typing effect text or subheadline
+- Social icons row
+- "View Work" + "Contact" buttons
+- Background pattern or gradient
+
+PROJECT CARDS:
+- Project thumbnail
+- Tech stack badges
+- Title + description
+- Hover: Overlay with "View Project" button
+- Links to demo + GitHub""",
+
+        "blog": """MODERN BLOG PLATFORM
+
+LAYOUT:
+- Top nav: Logo, categories, search, dark mode toggle
+- Hero/Featured post
+- Post grid
+- Sidebar or bottom: About, categories, newsletter
+
+FEATURED POST:
+- Large image
+- Category badge
+- Title (text-3xl)
+- Excerpt
+- Author info + date + read time
+
+POST CARDS:
+- Image thumbnail
+- Category tag
+- Title (text-lg font-semibold)
+- Excerpt (2 lines)
+- Author avatar + name + date
+
+SIDEBAR:
+- About the blog card
+- Categories list with counts
+- Tags cloud
+- Newsletter signup form""",
+
+        "chat": """MODERN CHAT/MESSAGING APP
+
+LAYOUT:
+- Left sidebar: Conversation list
+- Main area: Chat messages
+- Right panel (optional): User info/details
+
+CONVERSATION LIST:
+- Search bar
+- Conversation items: Avatar, name, last message preview, timestamp, unread badge
+
+CHAT AREA:
+- Header: User avatar + name + status + actions
+- Messages: Bubbles (sent right/received left), timestamps, read receipts
+- Input: Textarea + emoji + attachment + send button
+
+MESSAGE BUBBLES:
+- Sent: bg-violet-600 text-white (right aligned)
+- Received: bg-white/10 (left aligned)
+- Timestamp below or grouped
+- Avatar for received messages"""
     }
     
     # Find matching expansion
     expansion = ""
+    matched_type = ""
     for key, value in app_expansions.items():
         if key in prompt_lower:
             expansion = value
+            matched_type = key
             break
     
-    # Build compiled prompt
+    # Build ultra-detailed compiled prompt
     if expansion:
-        compiled = f"""BUILD REQUEST: Create a complete, production-ready {raw_prompt}
+        compiled = f"""══════════════════════════════════════════════════════════════
+BUILD REQUEST: {raw_prompt}
+══════════════════════════════════════════════════════════════
 
-DESIGN SPECIFICATION:
+DETAILED DESIGN SPECIFICATION:
 {expansion}
 
-QUALITY REQUIREMENTS:
-- UI must look investor-ready and professionally designed
-- All sections must be fully implemented with realistic content
-- Include working interactivity (hover states, click handlers, modals)
-- Use high-quality placeholder images from picsum.photos
-- Implement smooth animations and transitions
-- Ensure full responsiveness for all screen sizes
+══════════════════════════════════════════════════════════════
+MANDATORY IMPLEMENTATION REQUIREMENTS:
+══════════════════════════════════════════════════════════════
 
-OUTPUT: Complete HTML file only. No explanations."""
+1. CODE COMPLETENESS:
+   - EVERY section described above must be fully implemented
+   - NO placeholder text like "Lorem ipsum" - use realistic content
+   - Minimum 6000 characters of HTML code
+   - All components must be functional
+
+2. VISUAL POLISH:
+   - Dribbble/Behance quality design
+   - Proper shadows: shadow-sm, shadow-md, shadow-lg, shadow-xl
+   - Subtle gradients where appropriate
+   - Smooth transitions (duration-200, duration-300)
+   - Hover states on ALL interactive elements
+
+3. IMAGES:
+   - Use picsum.photos for realistic images
+   - Vary image sizes: /400/300, /600/400, /800/600
+   - Add proper alt text
+
+4. ICONS:
+   - Use Lucide icons (data-lucide="icon-name")
+   - Include: home, search, bell, user, settings, heart, message-circle, etc.
+   - Initialize with: lucide.createIcons();
+
+5. RESPONSIVENESS:
+   - Mobile-first approach
+   - Use sm:, md:, lg:, xl: breakpoints
+   - Collapsible sidebar/nav on mobile
+   - Stack grids on small screens
+
+OUTPUT: Complete, production-ready HTML file. Start with <!DOCTYPE html>."""
     else:
-        compiled = f"""BUILD REQUEST: {raw_prompt}
+        compiled = f"""══════════════════════════════════════════════════════════════
+BUILD REQUEST: {raw_prompt}
+══════════════════════════════════════════════════════════════
 
-DESIGN SPECIFICATION:
-Create a modern, professional, production-ready implementation with:
-- Clean, spacious layout with proper visual hierarchy
-- Professional typography and color scheme
-- Navigation, header, main content, and footer sections
-- Interactive elements with hover states and transitions
-- Realistic sample content and images
-- Full mobile responsiveness
+Since this is a custom request, create a WORLD-CLASS implementation with:
 
-QUALITY REQUIREMENTS:
-- Must look like a real, launched product
-- Investor-ready quality
-- No minimal demos or wireframes
+1. PROFESSIONAL LAYOUT:
+   - Fixed/sticky navigation header
+   - Hero section with compelling headline
+   - 3-4 content sections
+   - Professional footer
 
-OUTPUT: Complete HTML file only. No explanations."""
+2. DESIGN EXCELLENCE:
+   - Modern dark or light theme (choose based on context)
+   - Beautiful typography hierarchy
+   - Professional spacing (8px grid system)
+   - Subtle shadows and depth
+   - Smooth animations and transitions
+
+3. COMPLETE IMPLEMENTATION:
+   - All sections fully built (no placeholders)
+   - Realistic sample content
+   - 10+ Lucide icons throughout
+   - 3+ images from picsum.photos
+   - Interactive elements with hover states
+
+4. RESPONSIVE DESIGN:
+   - Works perfectly on mobile, tablet, desktop
+   - Proper breakpoint handling
+
+5. CODE QUALITY:
+   - Semantic HTML structure
+   - Tailwind CSS classes
+   - Clean, organized code
+   - Minimum 5000 characters
+
+OUTPUT: Complete, production-ready HTML. Start with <!DOCTYPE html>."""
     
     return compiled
 
