@@ -506,41 +506,282 @@ const BuildPage = ({ showSidebar = false, navigate, user, showAuth, showPro, sho
   const [activeTab, setActiveTab] = useState("chat");
   const nav = useNavigate();
   
-  // NEW: Multi-file project support
+  // NEW: Multi-file project support - ENTERPRISE STRUCTURE
   const [projectFiles, setProjectFiles] = useState({
-    "index.html": `<!DOCTYPE html>
+    // Frontend
+    "frontend/index.html": `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My App</title>
+  <title>GAAIUS Enterprise App</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="src/styles/main.css">
 </head>
-<body class="bg-gray-900 text-white min-h-screen">
-  <div id="app"></div>
-  <script src="app.js"></script>
+<body class="bg-[#0a0a0a] text-white min-h-screen font-sans">
+  <div id="root"></div>
+  <script type="module" src="src/main.js"></script>
+  <script>lucide.createIcons();</script>
 </body>
 </html>`,
-    "styles.css": `/* Custom styles */
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}`,
-    "app.js": `// Main application logic
-console.log('GAAIUS AI Builder - App Started');
+    "frontend/src/main.js": `// GAAIUS Enterprise - Main Entry Point
+import { initApp } from './app/app.js';
+import { setupRouter } from './app/router.js';
+import { initStore } from './store/index.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  const app = document.getElementById('app');
-  app.innerHTML = '<h1 class="text-4xl font-bold text-center py-20">Welcome to Your App</h1>';
-});`
+  console.log('🚀 GAAIUS Enterprise App Starting...');
+  initStore();
+  setupRouter();
+  initApp();
+});`,
+    "frontend/src/app/app.js": `// Main Application Logic
+export function initApp() {
+  const root = document.getElementById('root');
+  root.innerHTML = \`
+    <div class="min-h-screen flex flex-col">
+      <nav class="fixed top-0 w-full bg-[#111]/80 backdrop-blur-xl border-b border-white/10 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <h1 class="text-xl font-bold bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">MyApp</h1>
+          <div class="flex items-center gap-4">
+            <a href="#features" class="text-white/70 hover:text-white transition text-sm">Features</a>
+            <a href="#pricing" class="text-white/70 hover:text-white transition text-sm">Pricing</a>
+            <button class="bg-violet-600 hover:bg-violet-700 px-4 py-2 rounded-lg font-medium transition text-sm">Get Started</button>
+          </div>
+        </div>
+      </nav>
+      <main class="flex-1 pt-20">
+        <section class="py-24 px-6">
+          <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white via-violet-200 to-cyan-200 bg-clip-text text-transparent">
+              Build Something Amazing
+            </h2>
+            <p class="text-xl text-white/60 mb-8 max-w-2xl mx-auto">
+              Enterprise-grade application powered by GAAIUS AI Builder
+            </p>
+            <div class="flex gap-4 justify-center">
+              <button class="bg-violet-600 hover:bg-violet-700 px-8 py-4 rounded-xl font-semibold transition">
+                Get Started →
+              </button>
+              <button class="bg-white/10 hover:bg-white/20 border border-white/20 px-8 py-4 rounded-xl font-semibold transition">
+                Learn More
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  \`;
+}`,
+    "frontend/src/app/router.js": `// Application Router
+export function setupRouter() {
+  const routes = {
+    '/': 'home',
+    '/about': 'about',
+    '/features': 'features',
+    '/pricing': 'pricing'
+  };
+  
+  window.navigate = (path) => {
+    window.history.pushState({}, '', path);
+    handleRoute();
+  };
+  
+  function handleRoute() {
+    const path = window.location.pathname;
+    console.log('Route:', path);
+  }
+  
+  window.addEventListener('popstate', handleRoute);
+}`,
+    "frontend/src/styles/main.css": `/* GAAIUS Enterprise - Main Styles */
+* {
+  font-family: 'Inter', system-ui, sans-serif;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-primary: #7c3aed;
+  --color-secondary: #06b6d4;
+  --color-bg: #0a0a0a;
+  --color-surface: #111;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-primary); border-radius: 4px; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in { animation: fadeIn 0.3s ease-out; }`,
+    "frontend/src/components/ui/Button.js": `// Button Component
+export function Button({ children, variant = 'primary', size = 'md', onClick }) {
+  const variants = {
+    primary: 'bg-violet-600 hover:bg-violet-700 text-white',
+    secondary: 'bg-white/10 hover:bg-white/20 border border-white/20 text-white',
+    danger: 'bg-red-600/20 hover:bg-red-600/30 text-red-400 border border-red-500/30'
+  };
+  
+  const sizes = {
+    sm: 'px-3 py-1.5 text-sm',
+    md: 'px-4 py-2 text-sm',
+    lg: 'px-6 py-3 text-base'
+  };
+  
+  return \`<button class="\${variants[variant]} \${sizes[size]} rounded-lg font-medium transition" onclick="\${onClick}">\${children}</button>\`;
+}`,
+    "frontend/src/store/index.js": `// State Management Store
+const store = {
+  state: {},
+  subscribers: [],
+  
+  getState() { return this.state; },
+  
+  setState(updates) {
+    this.state = { ...this.state, ...updates };
+    this.subscribers.forEach(fn => fn(this.state));
+  },
+  
+  subscribe(fn) {
+    this.subscribers.push(fn);
+    return () => this.subscribers = this.subscribers.filter(s => s !== fn);
+  }
+};
+
+export function initStore() {
+  store.setState({
+    user: null,
+    theme: 'dark',
+    loading: false
   });
-  const [activeFile, setActiveFile] = useState("index.html");
+  console.log('Store initialized');
+}
+
+export default store;`,
+    // Backend
+    "backend/server.js": `// GAAIUS Enterprise - API Server
+const express = require('express');
+const cors = require('cors');
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+// Health check
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'healthy', version: '1.0.0' });
+});
+
+// Routes
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/users', require('./routes/users'));
+
+const PORT = process.env.PORT || 8001;
+app.listen(PORT, () => console.log(\`Server running on port \${PORT}\`));`,
+    "backend/routes/auth.js": `// Authentication Routes
+const router = require('express').Router();
+
+router.post('/login', (req, res) => {
+  const { email, password } = req.body;
+  // Auth logic here
+  res.json({ success: true, token: 'jwt_token' });
+});
+
+router.post('/register', (req, res) => {
+  const { email, password, name } = req.body;
+  // Registration logic here
+  res.json({ success: true, user: { email, name } });
+});
+
+module.exports = router;`,
+    "backend/routes/users.js": `// User Routes
+const router = require('express').Router();
+
+router.get('/', (req, res) => {
+  res.json({ users: [] });
+});
+
+router.get('/:id', (req, res) => {
+  res.json({ user: { id: req.params.id } });
+});
+
+module.exports = router;`,
+    // Config
+    "config/app.json": `{
+  "name": "GAAIUS Enterprise App",
+  "version": "1.0.0",
+  "description": "Enterprise-grade application built with GAAIUS AI",
+  "author": "GAAIUS AI",
+  "features": ["auth", "api", "realtime", "analytics"]
+}`,
+    "config/build.json": `{
+  "targets": {
+    "web": { "enabled": true, "port": 3000 },
+    "mobile": { "enabled": false },
+    "desktop": { "enabled": false }
+  },
+  "optimization": {
+    "minify": true,
+    "treeshake": true,
+    "splitChunks": true
+  }
+}`,
+    // Shared
+    "shared/types/index.d.ts": `// Type Definitions
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+  createdAt: Date;
+}
+
+export interface ApiResponse<T> {
+  success: boolean;
+  data?: T;
+  error?: string;
+}`,
+    // README
+    "README.md": `# GAAIUS Enterprise App
+
+Built with GAAIUS AI Builder - Enterprise Architecture
+
+## Structure
+
+\`\`\`
+├── frontend/          # React/Vite frontend
+│   ├── src/
+│   │   ├── app/      # App core
+│   │   ├── components/
+│   │   ├── features/
+│   │   ├── store/
+│   │   └── styles/
+│   └── index.html
+├── backend/           # Node.js API
+│   ├── routes/
+│   └── server.js
+├── shared/            # Shared utilities
+├── config/            # Configuration
+└── README.md
+\`\`\`
+
+## Getting Started
+
+1. Install dependencies: \`npm install\`
+2. Start dev server: \`npm run dev\`
+3. Open http://localhost:3000
+
+---
+Generated by GAAIUS AI Builder
+`
+  });
+  const [activeFile, setActiveFile] = useState("frontend/index.html");
   const [rightPanelTab, setRightPanelTab] = useState("preview"); // preview | code | terminal
   const [terminalOutput, setTerminalOutput] = useState([
     { type: "system", text: "GAAIUS AI Builder Terminal v1.0" },
