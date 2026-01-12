@@ -1342,17 +1342,17 @@ ${combinedHtml}`;
           </div>
         </div>
         
-        {/* Middle: File Tree (collapsible) */}
+        {/* Middle: File Tree (collapsible) - Enterprise Structure */}
         {showFileTree && (
-          <div className="w-48 border-r border-white/10 bg-[#0d0d0d] flex flex-col">
+          <div className="w-52 border-r border-white/10 bg-[#0d0d0d] flex flex-col">
             <div className="p-2 border-b border-white/10 flex items-center justify-between">
-              <span className="text-xs font-mono text-muted-foreground uppercase">Files</span>
+              <span className="text-xs font-mono text-muted-foreground uppercase">Explorer</span>
               <Button 
                 size="sm" 
                 variant="ghost" 
-                className="h-6 w-6 p-0"
+                className="h-5 w-5 p-0"
                 onClick={() => {
-                  const name = window.prompt("New file name (e.g., page.html):");
+                  const name = window.prompt("New file path (e.g., frontend/src/pages/home.js):");
                   if (name) createNewFile(name);
                 }}
               >
@@ -1360,25 +1360,58 @@ ${combinedHtml}`;
               </Button>
             </div>
             <ScrollArea className="flex-1">
-              <div className="p-2 space-y-1">
-                {Object.keys(projectFiles).map(filename => (
-                  <div 
-                    key={filename}
-                    className={`flex items-center gap-2 p-1.5 rounded text-xs cursor-pointer group ${activeFile === filename ? "bg-orange-500/20 text-orange-400" : "hover:bg-white/5"}`}
-                    onClick={() => setActiveFile(filename)}
-                  >
-                    <File className="w-3 h-3 flex-shrink-0" />
-                    <span className="truncate flex-1">{filename}</span>
-                    {Object.keys(projectFiles).length > 1 && (
-                      <button 
-                        className="opacity-0 group-hover:opacity-100 hover:text-red-400 transition"
-                        onClick={(e) => { e.stopPropagation(); deleteFile(filename); }}
-                      >
-                        <Trash2 className="w-3 h-3" />
-                      </button>
-                    )}
-                  </div>
-                ))}
+              <div className="p-1">
+                {/* Group files by folder */}
+                {(() => {
+                  const folders = {};
+                  Object.keys(projectFiles).forEach(filepath => {
+                    const parts = filepath.split('/');
+                    if (parts.length > 1) {
+                      const folder = parts.slice(0, -1).join('/');
+                      if (!folders[folder]) folders[folder] = [];
+                      folders[folder].push(filepath);
+                    } else {
+                      if (!folders['root']) folders['root'] = [];
+                      folders['root'].push(filepath);
+                    }
+                  });
+                  
+                  return Object.entries(folders).sort().map(([folder, files]) => (
+                    <div key={folder} className="mb-1">
+                      {folder !== 'root' && (
+                        <div className="flex items-center gap-1 p-1 text-[10px] font-mono text-white/50 uppercase">
+                          <Folder className="w-3 h-3 text-yellow-500/70" />
+                          <span>{folder}</span>
+                        </div>
+                      )}
+                      <div className={folder !== 'root' ? 'pl-3' : ''}>
+                        {files.sort().map(filepath => {
+                          const filename = filepath.split('/').pop();
+                          const ext = filename.split('.').pop();
+                          const iconColor = ext === 'html' ? 'text-orange-400' : ext === 'css' ? 'text-blue-400' : ext === 'js' ? 'text-yellow-400' : ext === 'json' ? 'text-green-400' : 'text-white/50';
+                          return (
+                            <div 
+                              key={filepath}
+                              className={`flex items-center gap-1.5 p-1 rounded text-[11px] cursor-pointer group ${activeFile === filepath ? "bg-orange-500/20 text-orange-400" : "hover:bg-white/5"}`}
+                              onClick={() => setActiveFile(filepath)}
+                            >
+                              <File className={`w-3 h-3 flex-shrink-0 ${iconColor}`} />
+                              <span className="truncate flex-1">{filename}</span>
+                              {Object.keys(projectFiles).length > 1 && (
+                                <button 
+                                  className="opacity-0 group-hover:opacity-100 hover:text-red-400 transition"
+                                  onClick={(e) => { e.stopPropagation(); deleteFile(filepath); }}
+                                >
+                                  <Trash2 className="w-2.5 h-2.5" />
+                                </button>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ));
+                })()}
               </div>
             </ScrollArea>
           </div>
