@@ -569,7 +569,7 @@ class GAAIUSAPITester:
         return success
 
     def test_build_generate_crypto_dashboard(self):
-        """Test build generation with crypto dashboard prompt"""
+        """Test build generation with crypto dashboard prompt - Review Request Test"""
         success, response = self.run_test(
             "Build Generate (Crypto Dashboard)",
             "POST",
@@ -586,25 +586,49 @@ class GAAIUSAPITester:
         if success:
             code = response.get('code', '')
             quality_score = response.get('quality_score', 0)
+            quality_passed = response.get('quality_passed', False)
             code_length = len(code)
             
             print(f"   Generated code length: {code_length} chars")
             print(f"   Quality score: {quality_score}")
+            print(f"   Quality passed: {quality_passed}")
             print(f"   Model used: {response.get('model_used', 'Unknown')}")
             
             # Check requirements from review request
+            requirements_met = True
+            
             if quality_score > 70:
                 print("   ✅ Quality score > 70")
             else:
                 print(f"   ❌ Quality score {quality_score} <= 70")
+                requirements_met = False
                 
-            if code_length > 4000:
-                print("   ✅ Code length > 4000 chars")
+            if code_length > 5000:
+                print("   ✅ Code length > 5000 chars")
             else:
-                print(f"   ❌ Code length {code_length} <= 4000 chars")
+                print(f"   ❌ Code length {code_length} <= 5000 chars")
+                requirements_met = False
+                
+            if quality_passed:
+                print("   ✅ Quality passed: true")
+            else:
+                print(f"   ❌ Quality passed: {quality_passed}")
+                requirements_met = False
                 
             if code:
                 print(f"   Code preview: {code[:150]}...")
+                
+            # Check if it's enterprise-grade HTML
+            if 'html' in code.lower() and ('class=' in code or 'style=' in code):
+                print("   ✅ Contains HTML with styling")
+            else:
+                print("   ⚠️  May not contain enterprise-grade HTML")
+                
+            if not requirements_met:
+                self.log_test("Crypto Dashboard Requirements Check", False, "Quality score <= 70 OR code length <= 5000 OR quality_passed != true")
+            else:
+                self.log_test("Crypto Dashboard Requirements Check", True)
+                
         return success
 
     def test_build_component_button(self):
