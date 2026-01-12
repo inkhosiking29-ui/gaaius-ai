@@ -2929,7 +2929,11 @@ Output ONLY the complete TypeScript React code, no markdown."""
             except Exception as e:
                 logger.warning(f"[RUNTIME] Dashboard enhancement failed: {e}")
         
-        # STEP 5: Calculate quality metrics
+        # STEP 5: Add shell scripts for local development
+        run_scripts = generate_run_scripts(app_name)
+        project_files.update(run_scripts)
+        
+        # STEP 6: Calculate quality metrics
         total_files = len(project_files)
         total_lines = sum(content.count('\n') + 1 for content in project_files.values())
         
@@ -2938,11 +2942,12 @@ Output ONLY the complete TypeScript React code, no markdown."""
         backend_files = [f for f in project_files.keys() if f.startswith('backend/')]
         shared_files = [f for f in project_files.keys() if f.startswith('shared/')]
         config_files = [f for f in project_files.keys() if f.startswith('config/')]
-        root_files = [f for f in project_files.keys() if '/' not in f]
+        devops_files = [f for f in project_files.keys() if f.startswith('docker/') or f.endswith('.yml') or f.endswith('.sh') or f.endswith('.bat') or f == 'Makefile']
+        root_files = [f for f in project_files.keys() if '/' not in f and f not in devops_files]
         
         return {
             "success": True,
-            "runtime_version": "1.0.0",
+            "runtime_version": "2.0.0",
             "project_files": project_files,
             "blueprint": {
                 "app_name": app_name,
@@ -2958,6 +2963,7 @@ Output ONLY the complete TypeScript React code, no markdown."""
                 "backend_files": len(backend_files),
                 "shared_files": len(shared_files),
                 "config_files": len(config_files),
+                "devops_files": len(devops_files),
                 "root_files": len(root_files)
             },
             "structure": {
@@ -2965,7 +2971,16 @@ Output ONLY the complete TypeScript React code, no markdown."""
                 "backend": backend_files,
                 "shared": shared_files,
                 "config": config_files,
+                "devops": devops_files,
                 "root": root_files
+            },
+            "run_commands": {
+                "quick_start": "make dev",
+                "with_docker": "docker-compose up",
+                "manual": {
+                    "frontend": "cd frontend && npm install && npm run dev",
+                    "backend": "cd backend && npm install && npm run dev"
+                }
             },
             "message": f"🚀 {app_name} project generated with {total_files} files ({total_lines:,} lines of code)"
         }
