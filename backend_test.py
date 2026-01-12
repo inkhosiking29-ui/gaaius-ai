@@ -619,7 +619,7 @@ class GAAIUSAPITester:
         if success:
             html = response.get('html', '')
             print(f"   Generated HTML length: {len(html)} chars")
-            if 'button' in html.lower() and 'test' in html:
+            if 'button' in html.lower() and 'Test' in html:
                 print("   ✅ Button HTML contains expected elements")
             else:
                 print("   ⚠️  Button HTML may not contain expected elements")
