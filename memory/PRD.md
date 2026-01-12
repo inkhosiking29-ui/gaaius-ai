@@ -17,36 +17,52 @@ Build an enhanced "GAAIUS AI" application - a unified AI assistant platform with
 
 ### Implemented ✅
 1. **AI Chat** - General purpose chatbot powered by Groq (Llama 3.3 70B)
-2. **AI Builder v2.0 - Blueprint-First Platform Assembler** ✅ (Jan 2025)
-   - Monaco code editor with file tree
-   - Multi-file project support (HTML, CSS, JS)
-   - **Blueprint-First Architecture** - AI generates structured blueprints before code
+2. **GAAIUS PROJECT RUNTIME v1.0** ✅ (Jan 2025) - **MAJOR UPDATE**
+   - **Full-Stack Enterprise Scaffold Generator**
+   - Generates 50+ TypeScript files per project
+   - React + Vite + TypeScript frontend
+   - Express + TypeScript backend
+   - MongoDB integration
+   - Full component library (Layout, Sidebar, Header, Card, Button, Modal, Table)
+   - Auth system with JWT
+   - API services with Axios
+   - State management with Zustand
+   - Enterprise folder structure:
+     - frontend/ (src/pages, src/components, src/services, src/hooks, src/store)
+     - backend/ (src/routes, src/controllers, src/models, src/middleware)
+     - shared/ (types, schemas, utils)
+     - config/ (app.json, build.json, deploy.json)
+   - Iterative building (modify existing projects)
+   - Quality gates and blueprint-first architecture
+3. **AI Builder v2.0 - Blueprint-First Platform Assembler** ✅
+   - Monaco code editor with enterprise file tree
+   - Multi-file project support (HTML, CSS, JS, TSX, TS)
    - **5 App Templates** - SaaS Dashboard, E-commerce, AI Chat, Crypto/Finance, Admin Panel
    - **Quality Gate v2** - Enhanced validation with detailed checks
    - **Full-screen preview mode**
    - Image generation via Pollinations AI
    - Terminal output with quality checks display
    - Export buttons (Web, EXE, APK, iOS)
-3. **AI Document Studio**
+4. **AI Document Studio**
    - Professional PDF generation (invoices, quotes, receipts)
    - XLSX spreadsheet generation
    - Editable preview
    - Auto-naming from conversation context
-4. **Authentication**
+5. **Authentication**
    - JWT-based auth
    - Gmail-only email validation
-5. **Monetization**
+6. **Monetization**
    - PayPal Pro subscriptions
    - Ad system (after 10 generations or 30 minutes for free users)
-6. **PWA Support** ✅ (Jan 2025)
+7. **PWA Support** ✅
    - manifest.json configured
    - Service worker for offline support
    - App icons (192px, 512px)
-   - **Mobile Install Banner** - Prompts users to install the app
-   - iOS/Android installable
-7. **GAAIUS UI Component Library** ✅ (Jan 2025)
-   - Locked design tokens (colors, spacing, typography, shadows)
-   - Pre-built components: GaaiusButton, GaaiusCard, GaaiusInput, GaaiusBadge, GaaiusModal, GaaiusTable, GaaiusStatsCard, GaaiusNav, GaaiusSidebar, GaaiusAvatar, GaaiusProgress
+   - Mobile Install Banner
+8. **Chat UI Improvements** ✅ (Jan 2025)
+   - Wider line spacing in chat messages (lineHeight: 1.8)
+   - More padding between messages (space-y-5, p-4)
+   - Better readability with leading-relaxed class
 
 ## Tech Stack
 - **Frontend:** React 19, Tailwind CSS, shadcn/ui, Monaco Editor, Zustand
@@ -62,6 +78,7 @@ Build an enhanced "GAAIUS AI" application - a unified AI assistant platform with
 ├── backend/
 │   ├── server.py           # FastAPI backend with all API endpoints
 │   ├── gaaius_builder.py   # Blueprint-First builder with templates
+│   ├── gaaius_runtime.py   # NEW: PROJECT RUNTIME v1.0 scaffold generator
 │   ├── .env                # API keys (GROQ, etc.)
 │   └── requirements.txt
 └── frontend/
@@ -79,9 +96,18 @@ Build an enhanced "GAAIUS AI" application - a unified AI assistant platform with
 ```
 
 ## API Endpoints
-- `/api/build/generate` - Generate web applications with Blueprint-First approach
-- `/api/build/templates` - Get available app templates
-- `/api/build/blueprint` - Generate structured blueprint from prompt
+
+### GAAIUS PROJECT RUNTIME (NEW)
+- `GET /api/build/runtime-status` - Get runtime capabilities and version
+- `POST /api/build/generate-runtime` - Generate full enterprise project scaffold
+- `POST /api/build/runtime-modify` - Modify existing project iteratively
+
+### Legacy Builder
+- `POST /api/build/generate` - Generate single HTML file (legacy)
+- `GET /api/build/templates` - Get available app templates
+- `POST /api/build/blueprint` - Generate structured blueprint from prompt
+
+### Other
 - `/api/document/generate_professional` - Generate documents
 - `/api/chat` - Chat endpoint
 - `/api/auth/signup` - Registration (Gmail only)
@@ -92,7 +118,16 @@ Build an enhanced "GAAIUS AI" application - a unified AI assistant platform with
 
 ## Changelog
 
-### January 2025
+### January 2025 (Latest)
+- ✅ **GAAIUS PROJECT RUNTIME v1.0** - Complete architectural overhaul
+  - Moved from static HTML generation to full-stack project scaffolding
+  - Generates 50+ TypeScript files per project
+  - React + Vite + TypeScript frontend with components, hooks, services
+  - Express + TypeScript backend with routes, controllers, models
+  - MongoDB integration with Mongoose
+  - Full enterprise folder structure
+  - Iterative building support
+- ✅ **Chat UI Improvements** - Wider line spacing (lineHeight: 1.8) and better padding
 - ✅ Enhanced AI Builder to v2.0 with Blueprint-First architecture
 - ✅ Added 5 app templates (SaaS Dashboard, E-commerce, Admin Panel, AI Tool, Crypto/Finance)
 - ✅ Implemented Quality Gate v2 with detailed checks
@@ -119,9 +154,9 @@ Build an enhanced "GAAIUS AI" application - a unified AI assistant platform with
 ## Roadmap
 
 ### P1 - High Priority
-- [ ] User verification of Document Studio output quality
+- [ ] Implement packaging and export system for Mobile (Capacitor/Expo)
+- [ ] Implement packaging and export system for Desktop (Tauri/Electron)
 - [ ] Refactor App.js into separate components
-- [ ] Refactor server.py into FastAPI routers
 
 ### P2 - Medium Priority
 - [ ] AI-driven error self-fixing in Builder
@@ -137,13 +172,13 @@ Build an enhanced "GAAIUS AI" application - a unified AI assistant platform with
 ---
 
 ## Refactoring Needed
-1. **frontend/src/App.js (2,500+ lines)** - Split into:
+1. **frontend/src/App.js (2,700+ lines)** - Split into:
    - `components/Builder.jsx`
    - `components/DocumentStudio.jsx`
    - `components/Chat.jsx`
    - `components/Auth.jsx`
 
-2. **backend/server.py (2,000+ lines)** - Split into:
+2. **backend/server.py (2,900+ lines)** - Split into:
    - `routers/builder.py`
    - `routers/documents.py`
    - `routers/auth.py`
