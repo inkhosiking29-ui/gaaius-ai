@@ -1348,30 +1348,36 @@ ${combinedHtml}`;
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-6">
+                  <div className="space-y-5" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif' }}>
                     {chatHistory.map((msg, i) => (
-                      <div key={i} className={`rounded-xl text-sm ${msg.role === "user" ? "bg-orange-500/10 border border-orange-500/20 p-4 ml-8" : "bg-transparent mr-4"}`}>
+                      <div key={i} className={`rounded-xl text-sm ${msg.role === "user" ? "bg-orange-500/10 border border-orange-500/20 p-4 ml-6" : "bg-transparent"}`} style={{ marginBottom: '20px' }}>
                         <div className="flex items-center gap-2 mb-3">
-                          <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${msg.role === "user" ? "bg-orange-500" : "bg-gradient-to-br from-violet-500 to-cyan-500"}`}>
+                          <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold ${msg.role === "user" ? "bg-orange-500" : "bg-gradient-to-br from-violet-500 to-cyan-500"}`}>
                             {msg.role === "user" ? "U" : "G"}
                           </div>
-                          <span className="text-xs font-medium text-white/70">{msg.role === "user" ? "You" : "GAAIUS AI"}</span>
+                          <span className="text-sm font-medium text-white/80">{msg.role === "user" ? "You" : "GAAIUS AI"}</span>
                         </div>
-                        <div className="pl-9">
-                          {/* Render content with proper paragraph spacing */}
+                        <div className="pl-9" style={{ lineHeight: '1.6' }}>
+                          {/* ChatGPT-style paragraph and bullet rendering */}
                           {msg.content.split('\n\n').map((paragraph, pIdx) => (
-                            <div key={pIdx} className="mb-4 last:mb-0">
-                              {paragraph.split('\n').map((line, lIdx) => (
-                                <p key={lIdx} className="whitespace-pre-wrap leading-relaxed mb-2 last:mb-0" style={{ lineHeight: '1.7' }}>
-                                  {line.startsWith('•') || line.startsWith('-') || line.startsWith('*') || line.match(/^\d+\./) ? (
-                                    <span className="block ml-4">{line}</span>
-                                  ) : line.startsWith('**') && line.endsWith('**') ? (
-                                    <strong className="text-white">{line.replace(/\*\*/g, '')}</strong>
-                                  ) : line.includes('✅') || line.includes('🔴') || line.includes('📊') || line.includes('🚀') || line.includes('💡') ? (
-                                    <span className="block">{line}</span>
-                                  ) : line}
-                                </p>
-                              ))}
+                            <div key={pIdx} style={{ marginBottom: '16px' }}>
+                              {paragraph.split('\n').map((line, lIdx) => {
+                                // Check if it's a bullet point
+                                const isBullet = line.startsWith('•') || line.startsWith('-') || line.startsWith('*') || line.match(/^\d+\./);
+                                const isBold = line.startsWith('**') && line.endsWith('**');
+                                
+                                return (
+                                  <p key={lIdx} style={{ 
+                                    marginBottom: isBullet ? '8px' : '4px', 
+                                    paddingLeft: isBullet ? '20px' : '0',
+                                    lineHeight: '1.6'
+                                  }}>
+                                    {isBold ? (
+                                      <strong className="text-white font-semibold">{line.replace(/\*\*/g, '')}</strong>
+                                    ) : line}
+                                  </p>
+                                );
+                              })}
                             </div>
                           ))}
                         </div>
