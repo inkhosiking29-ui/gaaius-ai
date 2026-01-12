@@ -16,53 +16,97 @@ Build an enhanced "GAAIUS AI" application - a unified AI assistant platform with
 ## Core Features
 
 ### Implemented ✅
-1. **AI Chat** - General purpose chatbot powered by Groq (Llama 3.3 70B)
-2. **GAAIUS PROJECT RUNTIME v1.0** ✅ (Jan 2025) - **MAJOR UPDATE**
-   - **Full-Stack Enterprise Scaffold Generator**
-   - Generates 50+ TypeScript files per project
-   - React + Vite + TypeScript frontend
-   - Express + TypeScript backend
-   - MongoDB integration
-   - Full component library (Layout, Sidebar, Header, Card, Button, Modal, Table)
-   - Auth system with JWT
-   - API services with Axios
-   - State management with Zustand
-   - Enterprise folder structure:
-     - frontend/ (src/pages, src/components, src/services, src/hooks, src/store)
-     - backend/ (src/routes, src/controllers, src/models, src/middleware)
-     - shared/ (types, schemas, utils)
-     - config/ (app.json, build.json, deploy.json)
-   - Iterative building (modify existing projects)
-   - Quality gates and blueprint-first architecture
-3. **AI Builder v2.0 - Blueprint-First Platform Assembler** ✅
-   - Monaco code editor with enterprise file tree
-   - Multi-file project support (HTML, CSS, JS, TSX, TS)
-   - **5 App Templates** - SaaS Dashboard, E-commerce, AI Chat, Crypto/Finance, Admin Panel
-   - **Quality Gate v2** - Enhanced validation with detailed checks
-   - **Full-screen preview mode**
-   - Image generation via Pollinations AI
-   - Terminal output with quality checks display
-   - Export buttons (Web, EXE, APK, iOS)
-4. **AI Document Studio**
-   - Professional PDF generation (invoices, quotes, receipts)
-   - XLSX spreadsheet generation
-   - Editable preview
-   - Auto-naming from conversation context
-5. **Authentication**
-   - JWT-based auth
-   - Gmail-only email validation
-6. **Monetization**
-   - PayPal Pro subscriptions
-   - Ad system (after 10 generations or 30 minutes for free users)
-7. **PWA Support** ✅
-   - manifest.json configured
-   - Service worker for offline support
-   - App icons (192px, 512px)
-   - Mobile Install Banner
-8. **Chat UI Improvements** ✅ (Jan 2025)
-   - Wider line spacing in chat messages (lineHeight: 1.8)
-   - More padding between messages (space-y-5, p-4)
-   - Better readability with leading-relaxed class
+
+#### 1. AI Chat ✅
+- General purpose chatbot powered by Groq (Llama 3.3 70B)
+
+#### 2. GAAIUS PROJECT RUNTIME v2.0.0 ✅ (Jan 2025) - **MAJOR UPDATE**
+- **Full-Stack Enterprise Scaffold Generator**
+- Generates 64+ TypeScript files per project (~2,200+ lines)
+- React + Vite + TypeScript frontend
+- Express + TypeScript backend
+- MongoDB integration
+- Full component library (Layout, Sidebar, Header, Card, Button, Modal, Table)
+- Auth system with JWT
+- API services with Axios
+- State management with Zustand
+
+**Enterprise Folder Structure:**
+```
+/project-root
+├── frontend/
+│   ├── src/
+│   │   ├── pages/         # Dashboard, Settings, Profile, NotFound
+│   │   ├── components/    # Layout, Sidebar, Header, Card, Button, Modal, Table
+│   │   ├── services/      # api.ts, auth.ts
+│   │   ├── hooks/         # useAuth.ts, useApi.ts
+│   │   ├── store/         # Zustand stores
+│   │   ├── types/         # TypeScript types
+│   │   └── utils/         # helpers.ts, constants.ts
+│   ├── package.json, vite.config.ts, tsconfig.json
+│   └── tailwind.config.js, postcss.config.js
+├── backend/
+│   ├── src/
+│   │   ├── routes/        # auth.ts, api.ts, index.ts
+│   │   ├── controllers/   # authController.ts, apiController.ts
+│   │   ├── models/        # User.ts
+│   │   ├── middleware/    # auth.ts, errorHandler.ts
+│   │   ├── config/        # database.ts, env.ts
+│   │   └── types/, utils/
+│   └── package.json, tsconfig.json
+├── shared/
+│   └── types.ts, schemas.ts, constants.ts, utils.ts
+├── config/
+│   └── app.json, build.json, deploy.json
+├── docker/
+│   ├── Dockerfile.frontend
+│   └── Dockerfile.backend
+├── run.sh, run.bat, Makefile   # Shell scripts for local dev
+├── docker-compose.yml          # Docker containerization
+├── .env.example, .gitignore, README.md
+└── gaaius.json                 # Blueprint snapshot
+```
+
+**New Features in v2.0.0:**
+- ✅ **Refresh Button** in preview panel
+- ✅ **Staged Building** for 80,000+ line projects (10 stages)
+- ✅ **Shell Scripts** - run.sh, run.bat, Makefile for local development
+- ✅ **Docker Support** - docker-compose.yml, Dockerfiles
+- ✅ **Multi-Agent Orchestration** - 8 specialized AI agents
+- ✅ **ChatGPT-Style Chat Formatting** - Avatar icons, proper paragraph spacing (line-height: 1.7)
+- ✅ **Preview Auto-Refresh** after generation
+
+#### 3. AI Builder v2.0 - Blueprint-First Platform Assembler ✅
+- Monaco code editor with enterprise file tree
+- Multi-file project support (HTML, CSS, JS, TSX, TS)
+- **6 App Templates** - SaaS Dashboard, E-commerce, AI Chat, Crypto/Finance, Admin Panel, Landing Page
+- **Quality Gate v2** - Enhanced validation with detailed checks
+- **Full-screen preview mode**
+- Image generation via Pollinations AI
+- Terminal output with quality checks display
+- Export buttons (Web, EXE, APK, iOS)
+
+#### 4. AI Document Studio ✅
+- Professional PDF generation (invoices, quotes, receipts)
+- XLSX spreadsheet generation
+- Editable preview
+- Auto-naming from conversation context
+
+#### 5. Authentication ✅
+- JWT-based auth
+- Gmail-only email validation
+
+#### 6. Monetization ✅
+- PayPal Pro subscriptions
+- Ad system (after 10 generations or 30 minutes for free users)
+
+#### 7. PWA Support ✅
+- manifest.json configured
+- Service worker for offline support
+- App icons (192px, 512px)
+- Mobile Install Banner
+
+---
 
 ## Tech Stack
 - **Frontend:** React 19, Tailwind CSS, shadcn/ui, Monaco Editor, Zustand
@@ -78,7 +122,7 @@ Build an enhanced "GAAIUS AI" application - a unified AI assistant platform with
 ├── backend/
 │   ├── server.py           # FastAPI backend with all API endpoints
 │   ├── gaaius_builder.py   # Blueprint-First builder with templates
-│   ├── gaaius_runtime.py   # NEW: PROJECT RUNTIME v1.0 scaffold generator
+│   ├── gaaius_runtime.py   # PROJECT RUNTIME v2.0.0 scaffold generator
 │   ├── .env                # API keys (GROQ, etc.)
 │   └── requirements.txt
 └── frontend/
@@ -97,10 +141,13 @@ Build an enhanced "GAAIUS AI" application - a unified AI assistant platform with
 
 ## API Endpoints
 
-### GAAIUS PROJECT RUNTIME (NEW)
-- `GET /api/build/runtime-status` - Get runtime capabilities and version
-- `POST /api/build/generate-runtime` - Generate full enterprise project scaffold
+### GAAIUS PROJECT RUNTIME v2.0.0
+- `GET /api/build/runtime-status` - Get runtime capabilities, version, min_target_lines
+- `POST /api/build/generate-runtime` - Generate full enterprise project scaffold (64+ files)
 - `POST /api/build/runtime-modify` - Modify existing project iteratively
+- `GET /api/build/stages` - Get 10 build stages for 80,000+ line projects
+- `GET /api/build/agents` - Get 8 multi-agent roles and pipelines
+- `POST /api/build/staged-generate` - Staged building for large projects
 
 ### Legacy Builder
 - `POST /api/build/generate` - Generate single HTML file (legacy)
@@ -118,36 +165,34 @@ Build an enhanced "GAAIUS AI" application - a unified AI assistant platform with
 
 ## Changelog
 
-### January 2025 (Latest)
-- ✅ **GAAIUS PROJECT RUNTIME v1.0** - Complete architectural overhaul
+### January 2025 - v2.0.0 (Latest)
+- ✅ **GAAIUS PROJECT RUNTIME v2.0.0** - Major update
+  - Added refresh button in preview panel
+  - Implemented staged building for 80,000+ line projects
+  - Added shell scripts (run.sh, run.bat, Makefile)
+  - Added Docker support (docker-compose.yml, Dockerfiles)
+  - Implemented multi-agent orchestration system (8 agents)
+  - ChatGPT-style chat formatting with avatar icons
+  - Preview auto-switches after generation
+  - Run commands in generate response
+
+### January 2025 - v1.0.0
+- ✅ **GAAIUS PROJECT RUNTIME v1.0.0**
   - Moved from static HTML generation to full-stack project scaffolding
   - Generates 50+ TypeScript files per project
   - React + Vite + TypeScript frontend with components, hooks, services
   - Express + TypeScript backend with routes, controllers, models
   - MongoDB integration with Mongoose
   - Full enterprise folder structure
-  - Iterative building support
-- ✅ **Chat UI Improvements** - Wider line spacing (lineHeight: 1.8) and better padding
+
+### Previous Sessions
 - ✅ Enhanced AI Builder to v2.0 with Blueprint-First architecture
-- ✅ Added 5 app templates (SaaS Dashboard, E-commerce, Admin Panel, AI Tool, Crypto/Finance)
+- ✅ Added 6 app templates
 - ✅ Implemented Quality Gate v2 with detailed checks
 - ✅ Created GAAIUS UI Component Library with design tokens
 - ✅ Added PWA Mobile Install Banner
-- ✅ Added Quick Templates section to AI Builder UI
-
-### December 2025
-- ✅ Added full-screen preview option to AI Builder
 - ✅ Set up PWA (manifest.json, service worker, app icons)
-- ✅ Created multi-platform packaging guide (PACKAGING_GUIDE.md)
-
-### Previous Session
-- ✅ Created AI Builder with Monaco Editor and file tree
-- ✅ Implemented initial quality scoring
-- ✅ Created AI Document Studio with professional PDF generation
-- ✅ Implemented Gmail-only auth validation
-- ✅ Added PayPal-only monetization (removed PayFast)
-- ✅ Implemented ad system for free users
-- ✅ UI fixes (logo removal, border line removal)
+- ✅ Created multi-platform packaging guide
 
 ---
 
@@ -157,11 +202,12 @@ Build an enhanced "GAAIUS AI" application - a unified AI assistant platform with
 - [ ] Implement packaging and export system for Mobile (Capacitor/Expo)
 - [ ] Implement packaging and export system for Desktop (Tauri/Electron)
 - [ ] Refactor App.js into separate components
+- [ ] Language Server Protocol (LSP) for autocomplete
 
 ### P2 - Medium Priority
 - [ ] AI-driven error self-fixing in Builder
 - [ ] Multi-file diffing in Builder
-- [ ] LSP integration for autocomplete/go-to-definition
+- [ ] Containerization for independent runtime environment
 
 ### P3 - Future/Vision (GAAIUS BUILD BRAIN Roadmap)
 - [ ] Phase 2 – Emergent-level: AI error self-fixing, multi-file diffing
@@ -172,14 +218,42 @@ Build an enhanced "GAAIUS AI" application - a unified AI assistant platform with
 ---
 
 ## Refactoring Needed
-1. **frontend/src/App.js (2,700+ lines)** - Split into:
+1. **frontend/src/App.js (2,800+ lines)** - Split into:
    - `components/Builder.jsx`
    - `components/DocumentStudio.jsx`
    - `components/Chat.jsx`
    - `components/Auth.jsx`
 
-2. **backend/server.py (2,900+ lines)** - Split into:
+2. **backend/server.py (3,200+ lines)** - Split into:
    - `routers/builder.py`
    - `routers/documents.py`
    - `routers/auth.py`
    - `routers/chat.py`
+
+---
+
+## Multi-Agent System (8 Agents)
+
+| Agent | Role | Outputs |
+|-------|------|---------|
+| Product Manager | Analyzes requirements, creates specs | product_spec.json, features.json, user_stories.json |
+| System Architect | Designs architecture, data models | architecture.md, schema.prisma, api_spec.json |
+| UI/UX Designer | Creates UI components, design system | design_system.json, components/, styles/ |
+| Frontend Engineer | Implements React components, pages | pages/, components/, services/, hooks/ |
+| Backend Engineer | Implements API routes, business logic | routes/, controllers/, middleware/ |
+| Database Architect | Designs data models | models/, migrations/, seed.ts |
+| DevOps Engineer | Sets up deployment, CI/CD | Dockerfile, docker-compose.yml, .github/ |
+| QA Validator | Validates code quality, runs tests | tests/, coverage/, validation_report.json |
+
+## Build Stages (10 Stages for 80,000+ Lines)
+
+1. **Foundation** - Project structure, configs, base files (~500 lines)
+2. **Frontend Core** - React app structure, routing (~2,000 lines)
+3. **UI Components** - Reusable component library (~3,000 lines)
+4. **Application Pages** - All main pages (~8,000 lines)
+5. **Frontend Services** - API, auth, state management (~2,000 lines)
+6. **Backend Core** - Express server, middleware (~2,000 lines)
+7. **Backend Routes** - API routes, controllers (~3,000 lines)
+8. **Data Models** - Database models, schemas (~2,000 lines)
+9. **Advanced Features** - WebSockets, uploads, cache (~4,000 lines)
+10. **DevOps** - Docker, CI/CD, scripts (~1,500 lines)
