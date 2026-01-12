@@ -70,7 +70,16 @@ from gaaius_builder import (
 )
 
 # Import GAAIUS PROJECT RUNTIME v1.0 - Full-Stack Scaffold Generator
-from gaaius_runtime import gaaius_runtime, GaaiusProjectRuntime
+from gaaius_runtime import (
+    gaaius_runtime, 
+    GaaiusProjectRuntime,
+    generate_run_scripts,
+    BUILD_STAGES,
+    get_build_stages,
+    calculate_total_lines,
+    AGENT_ROLES,
+    get_agent_pipeline
+)
 
 # Create the main app
 app = FastAPI()
