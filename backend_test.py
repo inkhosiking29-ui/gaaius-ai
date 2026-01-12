@@ -802,38 +802,33 @@ class GAAIUSAPITester:
         return success
 
     def run_requested_tests(self):
-        """Run the GAAIUS BUILD BRAIN v2.0 tests requested in the review"""
-        print("🚀 Starting GAAIUS BUILD BRAIN v2.0 API Tests - Review Request")
+        """Run the specific GAAIUS BUILD BRAIN v2.0 tests requested in the review"""
+        print("🚀 Starting GAAIUS AI Builder API Tests - Review Request")
         print(f"🌐 Testing against: {self.base_url}")
         print("=" * 60)
 
-        # Test the 7 specific GAAIUS BUILD BRAIN v2.0 endpoints requested
-        print("\n🔍 Testing GAAIUS BUILD BRAIN v2.0 Endpoints...")
+        # Test the 4 specific endpoints requested in the review
+        print("\n🔍 Testing GAAIUS AI Builder API Endpoints...")
         
-        # 1. GET /api/build/platform-status
+        # 1. GET /api/build/platform-status - Should return platform status v2.0.0
+        print("\n1️⃣  Testing Platform Status...")
         self.test_build_platform_status()
         
-        # 2. GET /api/build/init
-        self.test_build_init()
-        
-        # 3. POST /api/build/generate (crypto dashboard)
+        # 2. POST /api/build/generate - Test with prompt "Build a crypto dashboard"
+        print("\n2️⃣  Testing Build Generation (Crypto Dashboard)...")
         self.test_build_generate_crypto_dashboard()
         
-        # 4. GET /api/build/component/button
-        self.test_build_component_button()
+        # 3. POST /api/build/generate - Test with prompt "Build a Netflix clone"
+        print("\n3️⃣  Testing Build Generation (Netflix Clone)...")
+        self.test_build_generate_netflix_clone()
         
-        # 5. POST /api/build/layout
-        self.test_build_layout_grid()
-        
-        # 6. GET /api/build/ide-config
-        self.test_build_ide_config()
-        
-        # 7. POST /api/build/validate-schema
-        self.test_build_validate_schema()
+        # 4. GET /api/build/templates - Should return available templates
+        print("\n4️⃣  Testing Build Templates...")
+        self.test_build_templates()
 
         # Print summary
         print("\n" + "=" * 60)
-        print("📊 GAAIUS BUILD BRAIN v2.0 TEST SUMMARY")
+        print("📊 GAAIUS AI BUILDER API TEST SUMMARY")
         print("=" * 60)
         print(f"Total Tests: {self.tests_run}")
         print(f"Passed: {self.tests_passed}")
