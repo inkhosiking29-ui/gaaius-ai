@@ -508,7 +508,7 @@ const BuildPage = ({ showSidebar = false, navigate, user, showAuth, showPro, sho
   
   // NEW: Multi-file project support - ENTERPRISE STRUCTURE
   const [projectFiles, setProjectFiles] = useState({
-    // Frontend
+    // Main HTML - Self-contained for preview
     "frontend/index.html": `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -518,95 +518,181 @@ const BuildPage = ({ showSidebar = false, navigate, user, showAuth, showPro, sho
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-  <link rel="stylesheet" href="src/styles/main.css">
+  <style>
+    * { font-family: 'Inter', system-ui, sans-serif; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 4px; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.6s ease-out; }
+  </style>
 </head>
-<body class="bg-[#0a0a0a] text-white min-h-screen font-sans">
-  <div id="root"></div>
-  <script type="module" src="src/main.js"></script>
+<body class="bg-[#0a0a0a] text-white min-h-screen">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/10 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-bold bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">MyApp</h1>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#features" class="text-white/70 hover:text-white transition text-sm">Features</a>
+        <a href="#pricing" class="text-white/70 hover:text-white transition text-sm">Pricing</a>
+        <a href="#about" class="text-white/70 hover:text-white transition text-sm">About</a>
+      </div>
+      <button class="bg-violet-600 hover:bg-violet-700 px-4 py-2 rounded-lg font-medium transition text-sm">Get Started</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-32 pb-20 px-6">
+    <div class="max-w-5xl mx-auto text-center animate-fade-in">
+      <div class="inline-flex items-center gap-2 bg-violet-500/20 border border-violet-500/30 rounded-full px-4 py-1.5 mb-6">
+        <i data-lucide="sparkles" class="w-4 h-4 text-violet-400"></i>
+        <span class="text-sm text-violet-300">Enterprise-grade Platform</span>
+      </div>
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+        <span class="bg-gradient-to-r from-white via-violet-200 to-cyan-200 bg-clip-text text-transparent">Build Something</span><br>
+        <span class="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Amazing</span>
+      </h1>
+      <p class="text-xl text-white/60 mb-10 max-w-2xl mx-auto leading-relaxed">
+        Enterprise-grade application powered by GAAIUS AI Builder. Create stunning apps with production-ready code.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button class="bg-violet-600 hover:bg-violet-700 px-8 py-4 rounded-xl font-semibold transition text-lg shadow-lg shadow-violet-500/25">
+          Get Started <i data-lucide="arrow-right" class="w-5 h-5 inline ml-2"></i>
+        </button>
+        <button class="bg-white/10 hover:bg-white/20 border border-white/20 px-8 py-4 rounded-xl font-semibold transition text-lg">
+          <i data-lucide="play-circle" class="w-5 h-5 inline mr-2"></i> Watch Demo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-20 px-6 bg-[#111]">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Powerful Features</h2>
+        <p class="text-white/60 max-w-xl mx-auto">Everything you need to build world-class applications</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-8 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/[0.07] transition group">
+          <div class="w-12 h-12 bg-violet-500/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+            <i data-lucide="zap" class="w-6 h-6 text-violet-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Lightning Fast</h3>
+          <p class="text-white/60">Optimized performance with sub-second load times and smooth interactions.</p>
+        </div>
+        <div class="p-8 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/[0.07] transition group">
+          <div class="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+            <i data-lucide="shield-check" class="w-6 h-6 text-cyan-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Enterprise Security</h3>
+          <p class="text-white/60">Bank-grade encryption and security protocols to protect your data.</p>
+        </div>
+        <div class="p-8 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/[0.07] transition group">
+          <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+            <i data-lucide="layers" class="w-6 h-6 text-emerald-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Scalable Architecture</h3>
+          <p class="text-white/60">Built to handle millions of users with auto-scaling infrastructure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-20 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-8 text-center">
+      <div>
+        <p class="text-4xl md:text-5xl font-bold text-violet-400">10K+</p>
+        <p class="text-white/60 mt-2">Active Users</p>
+      </div>
+      <div>
+        <p class="text-4xl md:text-5xl font-bold text-cyan-400">99.9%</p>
+        <p class="text-white/60 mt-2">Uptime</p>
+      </div>
+      <div>
+        <p class="text-4xl md:text-5xl font-bold text-emerald-400">50+</p>
+        <p class="text-white/60 mt-2">Integrations</p>
+      </div>
+      <div>
+        <p class="text-4xl md:text-5xl font-bold text-amber-400">24/7</p>
+        <p class="text-white/60 mt-2">Support</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 px-6 bg-gradient-to-r from-violet-600/20 to-cyan-600/20 border-y border-white/10">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Get Started?</h2>
+      <p class="text-white/60 mb-8 max-w-xl mx-auto">Join thousands of developers building amazing products with GAAIUS.</p>
+      <button class="bg-white text-gray-900 hover:bg-gray-100 px-8 py-4 rounded-xl font-semibold transition text-lg">
+        Start Building Free <i data-lucide="arrow-right" class="w-5 h-5 inline ml-2"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 border-t border-white/10">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <p class="text-white/40 text-sm">© 2025 MyApp. Built with GAAIUS AI Builder.</p>
+      <div class="flex gap-6">
+        <a href="#" class="text-white/40 hover:text-white transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+        <a href="#" class="text-white/40 hover:text-white transition"><i data-lucide="github" class="w-5 h-5"></i></a>
+        <a href="#" class="text-white/40 hover:text-white transition"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+      </div>
+    </div>
+  </footer>
+
   <script>lucide.createIcons();</script>
 </body>
 </html>`,
+    // Source Files - For code reference
     "frontend/src/main.js": `// GAAIUS Enterprise - Main Entry Point
-import { initApp } from './app/app.js';
-import { setupRouter } from './app/router.js';
-import { initStore } from './store/index.js';
+// This file initializes the application
 
 document.addEventListener('DOMContentLoaded', () => {
   console.log('🚀 GAAIUS Enterprise App Starting...');
-  initStore();
-  setupRouter();
-  initApp();
-});`,
-    "frontend/src/app/app.js": `// Main Application Logic
-export function initApp() {
-  const root = document.getElementById('root');
-  root.innerHTML = \`
-    <div class="min-h-screen flex flex-col">
-      <nav class="fixed top-0 w-full bg-[#111]/80 backdrop-blur-xl border-b border-white/10 z-50">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <h1 class="text-xl font-bold bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">MyApp</h1>
-          <div class="flex items-center gap-4">
-            <a href="#features" class="text-white/70 hover:text-white transition text-sm">Features</a>
-            <a href="#pricing" class="text-white/70 hover:text-white transition text-sm">Pricing</a>
-            <button class="bg-violet-600 hover:bg-violet-700 px-4 py-2 rounded-lg font-medium transition text-sm">Get Started</button>
-          </div>
-        </div>
-      </nav>
-      <main class="flex-1 pt-20">
-        <section class="py-24 px-6">
-          <div class="max-w-4xl mx-auto text-center">
-            <h2 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white via-violet-200 to-cyan-200 bg-clip-text text-transparent">
-              Build Something Amazing
-            </h2>
-            <p class="text-xl text-white/60 mb-8 max-w-2xl mx-auto">
-              Enterprise-grade application powered by GAAIUS AI Builder
-            </p>
-            <div class="flex gap-4 justify-center">
-              <button class="bg-violet-600 hover:bg-violet-700 px-8 py-4 rounded-xl font-semibold transition">
-                Get Started →
-              </button>
-              <button class="bg-white/10 hover:bg-white/20 border border-white/20 px-8 py-4 rounded-xl font-semibold transition">
-                Learn More
-              </button>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
-  \`;
-}`,
-    "frontend/src/app/router.js": `// Application Router
-export function setupRouter() {
-  const routes = {
-    '/': 'home',
-    '/about': 'about',
-    '/features': 'features',
-    '/pricing': 'pricing'
-  };
-  
-  window.navigate = (path) => {
-    window.history.pushState({}, '', path);
-    handleRoute();
-  };
-  
-  function handleRoute() {
-    const path = window.location.pathname;
-    console.log('Route:', path);
+  initializeApp();
+});
+
+function initializeApp() {
+  // Initialize icons
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
   }
   
-  window.addEventListener('popstate', handleRoute);
+  // Add smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  });
 }`,
-    "frontend/src/styles/main.css": `/* GAAIUS Enterprise - Main Styles */
-* {
-  font-family: 'Inter', system-ui, sans-serif;
-  box-sizing: border-box;
-}
+    "frontend/src/styles/main.css": `/* GAAIUS Enterprise - Global Styles */
 
 :root {
   --color-primary: #7c3aed;
   --color-secondary: #06b6d4;
   --color-bg: #0a0a0a;
   --color-surface: #111;
+  --color-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-bg);
+  color: #fff;
+  line-height: 1.6;
 }
 
 /* Custom Scrollbar */
@@ -616,55 +702,24 @@ export function setupRouter() {
 
 /* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.animate-fade-in { animation: fadeIn 0.3s ease-out; }`,
-    "frontend/src/components/ui/Button.js": `// Button Component
-export function Button({ children, variant = 'primary', size = 'md', onClick }) {
-  const variants = {
-    primary: 'bg-violet-600 hover:bg-violet-700 text-white',
-    secondary: 'bg-white/10 hover:bg-white/20 border border-white/20 text-white',
-    danger: 'bg-red-600/20 hover:bg-red-600/30 text-red-400 border border-red-500/30'
-  };
-  
-  const sizes = {
-    sm: 'px-3 py-1.5 text-sm',
-    md: 'px-4 py-2 text-sm',
-    lg: 'px-6 py-3 text-base'
-  };
-  
-  return \`<button class="\${variants[variant]} \${sizes[size]} rounded-lg font-medium transition" onclick="\${onClick}">\${children}</button>\`;
-}`,
-    "frontend/src/store/index.js": `// State Management Store
-const store = {
-  state: {},
-  subscribers: [],
-  
-  getState() { return this.state; },
-  
-  setState(updates) {
-    this.state = { ...this.state, ...updates };
-    this.subscribers.forEach(fn => fn(this.state));
-  },
-  
-  subscribe(fn) {
-    this.subscribers.push(fn);
-    return () => this.subscribers = this.subscribers.filter(s => s !== fn);
-  }
-};
-
-export function initStore() {
-  store.setState({
-    user: null,
-    theme: 'dark',
-    loading: false
-  });
-  console.log('Store initialized');
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
-export default store;`,
+.animate-fade-in { animation: fadeIn 0.6s ease-out; }
+.animate-pulse { animation: pulse 2s infinite; }
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+}`,
     // Backend
     "backend/server.js": `// GAAIUS Enterprise - API Server
 const express = require('express');
@@ -676,50 +731,30 @@ app.use(express.json());
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'healthy', version: '1.0.0' });
+  res.json({ status: 'healthy', version: '1.0.0', timestamp: new Date().toISOString() });
 });
 
 // Routes
-app.use('/api/auth', require('./routes/auth'));
-app.use('/api/users', require('./routes/users'));
+app.get('/api/users', (req, res) => {
+  res.json({ users: [], total: 0 });
+});
+
+app.post('/api/auth/login', (req, res) => {
+  const { email, password } = req.body;
+  res.json({ success: true, token: 'jwt_token_here' });
+});
 
 const PORT = process.env.PORT || 8001;
 app.listen(PORT, () => console.log(\`Server running on port \${PORT}\`));`,
-    "backend/routes/auth.js": `// Authentication Routes
-const router = require('express').Router();
-
-router.post('/login', (req, res) => {
-  const { email, password } = req.body;
-  // Auth logic here
-  res.json({ success: true, token: 'jwt_token' });
-});
-
-router.post('/register', (req, res) => {
-  const { email, password, name } = req.body;
-  // Registration logic here
-  res.json({ success: true, user: { email, name } });
-});
-
-module.exports = router;`,
-    "backend/routes/users.js": `// User Routes
-const router = require('express').Router();
-
-router.get('/', (req, res) => {
-  res.json({ users: [] });
-});
-
-router.get('/:id', (req, res) => {
-  res.json({ user: { id: req.params.id } });
-});
-
-module.exports = router;`,
     // Config
     "config/app.json": `{
   "name": "GAAIUS Enterprise App",
   "version": "1.0.0",
-  "description": "Enterprise-grade application built with GAAIUS AI",
+  "description": "Enterprise-grade application built with GAAIUS AI Builder",
   "author": "GAAIUS AI",
-  "features": ["auth", "api", "realtime", "analytics"]
+  "features": ["auth", "api", "realtime", "analytics"],
+  "theme": "dark",
+  "framework": "vanilla"
 }`,
     "config/build.json": `{
   "targets": {
@@ -729,56 +764,43 @@ module.exports = router;`,
   },
   "optimization": {
     "minify": true,
-    "treeshake": true,
-    "splitChunks": true
+    "treeshake": true
   }
-}`,
-    // Shared
-    "shared/types/index.d.ts": `// Type Definitions
-export interface User {
-  id: string;
-  email: string;
-  name: string;
-  createdAt: Date;
-}
-
-export interface ApiResponse<T> {
-  success: boolean;
-  data?: T;
-  error?: string;
 }`,
     // README
     "README.md": `# GAAIUS Enterprise App
 
 Built with GAAIUS AI Builder - Enterprise Architecture
 
-## Structure
+## 📁 Project Structure
 
 \`\`\`
-├── frontend/          # React/Vite frontend
-│   ├── src/
-│   │   ├── app/      # App core
-│   │   ├── components/
-│   │   ├── features/
-│   │   ├── store/
-│   │   └── styles/
-│   └── index.html
-├── backend/           # Node.js API
-│   ├── routes/
-│   └── server.js
-├── shared/            # Shared utilities
-├── config/            # Configuration
+├── frontend/          # Frontend application
+│   ├── index.html    # Main entry point
+│   └── src/
+│       ├── main.js   # JavaScript entry
+│       └── styles/   # CSS styles
+├── backend/          # API server
+│   └── server.js     # Express server
+├── config/           # Configuration files
 └── README.md
 \`\`\`
 
-## Getting Started
+## 🚀 Getting Started
 
-1. Install dependencies: \`npm install\`
-2. Start dev server: \`npm run dev\`
-3. Open http://localhost:3000
+1. Open the preview to see the app
+2. Edit files in the code tab
+3. Changes auto-update in preview
+
+## ✨ Features
+
+- Modern dark theme UI
+- Responsive design
+- Smooth animations
+- SEO optimized
 
 ---
-Generated by GAAIUS AI Builder
+Generated by GAAIUS AI Builder v2.0
 `
   });
   const [activeFile, setActiveFile] = useState("frontend/index.html");
