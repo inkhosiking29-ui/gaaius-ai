@@ -1332,13 +1332,35 @@ ${combinedHtml}`;
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-5">
+                  <div className="space-y-6">
                     {chatHistory.map((msg, i) => (
-                      <div key={i} className={`p-4 rounded-xl text-sm ${msg.role === "user" ? "bg-orange-500/20 ml-4 border border-orange-500/20" : "bg-white/5 mr-4"}`}>
-                        <p className="text-xs text-muted-foreground mb-2">{msg.role === "user" ? "You" : "GAAIUS AI"}</p>
-                        <p className="whitespace-pre-wrap leading-relaxed" style={{ lineHeight: '1.8' }}>{msg.content}</p>
+                      <div key={i} className={`rounded-xl text-sm ${msg.role === "user" ? "bg-orange-500/10 border border-orange-500/20 p-4 ml-8" : "bg-transparent mr-4"}`}>
+                        <div className="flex items-center gap-2 mb-3">
+                          <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${msg.role === "user" ? "bg-orange-500" : "bg-gradient-to-br from-violet-500 to-cyan-500"}`}>
+                            {msg.role === "user" ? "U" : "G"}
+                          </div>
+                          <span className="text-xs font-medium text-white/70">{msg.role === "user" ? "You" : "GAAIUS AI"}</span>
+                        </div>
+                        <div className="pl-9">
+                          {/* Render content with proper paragraph spacing */}
+                          {msg.content.split('\n\n').map((paragraph, pIdx) => (
+                            <div key={pIdx} className="mb-4 last:mb-0">
+                              {paragraph.split('\n').map((line, lIdx) => (
+                                <p key={lIdx} className="whitespace-pre-wrap leading-relaxed mb-2 last:mb-0" style={{ lineHeight: '1.7' }}>
+                                  {line.startsWith('•') || line.startsWith('-') || line.startsWith('*') || line.match(/^\d+\./) ? (
+                                    <span className="block ml-4">{line}</span>
+                                  ) : line.startsWith('**') && line.endsWith('**') ? (
+                                    <strong className="text-white">{line.replace(/\*\*/g, '')}</strong>
+                                  ) : line.includes('✅') || line.includes('🔴') || line.includes('📊') || line.includes('🚀') || line.includes('💡') ? (
+                                    <span className="block">{line}</span>
+                                  ) : line}
+                                </p>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
                         {msg.imageUrl && (
-                          <div className="mt-2">
+                          <div className="mt-3 pl-9">
                             <img src={msg.imageUrl} alt="Generated" className="w-full rounded-lg border border-white/10" />
                             <div className="flex gap-2 mt-2">
                               <Button size="sm" variant="outline" onClick={() => copyImageUrl(msg.imageUrl)} className="text-xs h-7 flex-1">
