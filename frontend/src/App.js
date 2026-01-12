@@ -1836,7 +1836,18 @@ const DocumentStudio = ({ onBack }) => {
     { id: "xlsx", label: "Excel Spreadsheet", icon: "📊", description: "Data spreadsheets" },
     { id: "nda", label: "NDA Agreement", icon: "🔒", description: "Non-disclosure" },
     { id: "quotation", label: "Quotation/Quote", icon: "💰", description: "Price quotes" },
-    { id: "receipt", label: "Receipt", icon: "🧾", description: "Payment receipts" }
+    { id: "receipt", label: "Receipt", icon: "🧾", description: "Payment receipts" },
+    // NEW AI-powered document types
+    { id: "budget", label: "Budget Plan", icon: "💵", description: "Financial budgets" },
+    { id: "inventory", label: "Inventory Sheet", icon: "📦", description: "Stock tracking" },
+    { id: "timesheet", label: "Timesheet", icon: "⏰", description: "Work hours tracking" },
+    { id: "expense", label: "Expense Report", icon: "💳", description: "Expense tracking" },
+    { id: "payroll", label: "Payroll Sheet", icon: "💰", description: "Employee payroll" },
+    { id: "project_plan", label: "Project Plan", icon: "📅", description: "Project timeline" },
+    { id: "meeting_notes", label: "Meeting Minutes", icon: "📝", description: "Meeting notes" },
+    { id: "sow", label: "Statement of Work", icon: "📋", description: "SOW documents" },
+    { id: "purchase_order", label: "Purchase Order", icon: "🛒", description: "PO documents" },
+    { id: "balance_sheet", label: "Balance Sheet", icon: "📊", description: "Financial statements" }
   ];
 
   const invoiceTypes = [
@@ -1849,7 +1860,11 @@ const DocumentStudio = ({ onBack }) => {
     { id: "credit", label: "Credit Note", description: "Refund or adjustment" },
     { id: "debit", label: "Debit Note", description: "Additional charges" },
     { id: "timesheet", label: "Timesheet Invoice", description: "Hourly/daily billing" },
-    { id: "milestone", label: "Milestone Invoice", description: "Project milestone billing" }
+    { id: "milestone", label: "Milestone Invoice", description: "Project milestone billing" },
+    // NEW invoice types
+    { id: "retainer", label: "Retainer Invoice", description: "Monthly retainer billing" },
+    { id: "deposit", label: "Deposit Invoice", description: "Upfront deposit requests" },
+    { id: "final", label: "Final Invoice", description: "Project completion billing" }
   ];
 
   const quickTemplates = {
@@ -1875,6 +1890,49 @@ const DocumentStudio = ({ onBack }) => {
     receipt: [
       { label: "Payment Receipt", prompt: "Create a payment receipt for consulting services. Client: Tech Solutions Inc, Amount: $2,500, Payment method: Bank Transfer, Date: Today, Reference: INV-2024-001" },
       { label: "Sales Receipt", prompt: "Create a sales receipt for software license purchase. Customer: Digital Agency, Product: Enterprise License, Amount: $999, Payment: Credit Card ending 4242" }
+    ],
+    // NEW AI-powered quick templates
+    xlsx: [
+      { label: "Budget Spreadsheet", prompt: "Create a monthly budget spreadsheet with categories: Income (Salary, Freelance, Other), Expenses (Rent, Utilities, Food, Transport, Entertainment, Savings). Include formulas for totals, remaining balance, and savings rate percentage." },
+      { label: "Inventory Tracker", prompt: "Create an inventory tracking spreadsheet with columns: Item ID, Product Name, SKU, Category, Quantity, Unit Price, Total Value, Reorder Level, Supplier. Include automatic totals and low stock highlighting." },
+      { label: "Sales Report", prompt: "Create a sales report spreadsheet for Q4 2024. Include monthly breakdown (Oct, Nov, Dec), product categories, units sold, revenue, cost, profit margin. Add charts for visualization." },
+      { label: "Employee Timesheet", prompt: "Create a weekly employee timesheet with columns: Date, Start Time, End Time, Break, Total Hours, Overtime, Project/Task. Include weekly totals and overtime calculations." },
+      { label: "Expense Tracker", prompt: "Create an expense report spreadsheet with: Date, Category (Travel, Meals, Office, Software), Description, Amount, Receipt #, Approved By. Include category summaries and monthly totals." },
+      { label: "Project Tracker", prompt: "Create a project management spreadsheet with: Task Name, Assignee, Start Date, Due Date, Status (Not Started/In Progress/Complete), Priority, % Complete. Include Gantt-style timeline." }
+    ],
+    budget: [
+      { label: "Annual Business Budget", prompt: "Create an annual business budget plan with monthly breakdowns. Categories: Revenue streams, Operating expenses (rent, utilities, salaries), Marketing, Software/Tools, Professional services, Contingency. Include YoY comparison columns." },
+      { label: "Personal Finance Budget", prompt: "Create a personal monthly budget with: Income sources, Fixed expenses (mortgage, insurance, subscriptions), Variable expenses (groceries, entertainment, dining), Savings goals (emergency fund, retirement, vacation). Include pie chart data." },
+      { label: "Startup Budget", prompt: "Create a 12-month startup budget with: Initial investment, Monthly burn rate, Revenue projections, Runway calculation. Categories: Product development, Marketing, Salaries, Infrastructure, Legal/Admin." }
+    ],
+    payroll: [
+      { label: "Monthly Payroll", prompt: "Create a monthly payroll spreadsheet for 10 employees. Include: Employee ID, Name, Position, Base Salary, Overtime Hours, Overtime Pay, Deductions (Tax, Insurance, 401k), Net Pay. Add totals and company cost summary." },
+      { label: "Commission Calculator", prompt: "Create a sales commission spreadsheet with: Salesperson, Total Sales, Commission Rate (tiered: 5% up to $10k, 7% $10k-$25k, 10% above $25k), Commission Earned, Bonus eligibility." }
+    ],
+    project_plan: [
+      { label: "Software Project Plan", prompt: "Create a software development project plan with phases: Discovery (2 weeks), Design (3 weeks), Development (8 weeks), Testing (2 weeks), Deployment (1 week). Include milestones, deliverables, team allocation, and risk assessment." },
+      { label: "Marketing Campaign Plan", prompt: "Create a marketing campaign project plan for product launch. Phases: Research, Content Creation, Channel Setup, Launch, Analysis. Include timeline, budget allocation, KPIs, and responsible parties." }
+    ],
+    sow: [
+      { label: "IT Services SOW", prompt: "Create a Statement of Work for IT consulting services. Include: Project overview, Scope of work, Deliverables, Timeline, Acceptance criteria, Assumptions, Out of scope items, Payment terms ($15,000 total)." },
+      { label: "Design Services SOW", prompt: "Create a Statement of Work for brand identity design. Deliverables: Logo (3 concepts), Color palette, Typography, Brand guidelines PDF, Social media templates. Timeline: 4 weeks. Revisions: 2 rounds included." }
+    ],
+    purchase_order: [
+      { label: "Office Supplies PO", prompt: "Create a purchase order for office supplies. Vendor: Office Depot. Items: Printer paper (10 boxes @ $35), Toner cartridges (5 @ $85), Pens (50 @ $2), Notebooks (20 @ $8). Include shipping, tax, and total." },
+      { label: "Equipment PO", prompt: "Create a purchase order for computer equipment. Vendor: Dell Technologies. Items: 5 laptops ($1,200 each), 5 monitors ($350 each), 5 docking stations ($200 each). Include warranty and delivery terms." }
+    ],
+    resume: [
+      { label: "Software Developer Resume", prompt: "Create a professional software developer resume. Skills: React, Node.js, Python, AWS. Experience: 5 years. Include summary, work history (2 companies), education, certifications, and key projects." },
+      { label: "Marketing Manager Resume", prompt: "Create a marketing manager resume. Skills: Digital marketing, SEO, Content strategy, Analytics. Experience: 7 years. Include achievements with metrics (increased leads 150%, reduced CAC 30%)." },
+      { label: "Executive Resume", prompt: "Create a C-level executive resume for a CEO position. Include: Executive summary, Career highlights with revenue/growth metrics, Board experience, Education (MBA), Industry expertise." }
+    ],
+    meeting_notes: [
+      { label: "Board Meeting Minutes", prompt: "Create board meeting minutes template. Include: Date, Attendees, Agenda items, Motions/Votes, Action items with owners and deadlines, Next meeting date. Format for official record keeping." },
+      { label: "Project Standup Notes", prompt: "Create daily standup meeting notes template. Include: Date, Team members, Yesterday's accomplishments, Today's goals, Blockers/Issues, Follow-up items." }
+    ],
+    balance_sheet: [
+      { label: "Company Balance Sheet", prompt: "Create a company balance sheet. Assets: Current (Cash, AR, Inventory), Fixed (Equipment, Property). Liabilities: Current (AP, Short-term debt), Long-term (Loans, Bonds). Equity: Common stock, Retained earnings. Include totals and verification (A=L+E)." },
+      { label: "Personal Net Worth Statement", prompt: "Create a personal net worth statement. Assets: Cash/Savings, Investments (Stocks, Bonds, 401k), Real estate, Vehicles. Liabilities: Mortgage, Car loans, Credit cards, Student loans. Calculate net worth." }
     ]
   };
 
