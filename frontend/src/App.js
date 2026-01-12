@@ -48,13 +48,89 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Mode configurations
+// Mode configurations - Reorganized: Chat+Image | Video | Audio+File
 const MODES = {
-  chat: { icon: MessageSquare, label: "Chat", color: "text-purple-400", bgColor: "bg-purple-500/20", borderColor: "border-purple-500/30" },
-  image: { icon: Image, label: "Image", color: "text-cyan-400", bgColor: "bg-cyan-500/20", borderColor: "border-cyan-500/30" },
-  video: { icon: Video, label: "Video", color: "text-orange-400", bgColor: "bg-orange-500/20", borderColor: "border-orange-500/30" },
-  audio: { icon: Music, label: "Audio", color: "text-green-400", bgColor: "bg-green-500/20", borderColor: "border-green-500/30" },
-  file: { icon: FileCode, label: "Files", color: "text-pink-400", bgColor: "bg-pink-500/20", borderColor: "border-pink-500/30" }
+  chat: { icon: MessageSquare, label: "Chat", color: "text-purple-400", bgColor: "bg-purple-500/20", borderColor: "border-purple-500/30", group: 1 },
+  image: { icon: Image, label: "Image", color: "text-cyan-400", bgColor: "bg-cyan-500/20", borderColor: "border-cyan-500/30", group: 1 },
+  video: { icon: Video, label: "Video", color: "text-orange-400", bgColor: "bg-orange-500/20", borderColor: "border-orange-500/30", group: 2 },
+  audio: { icon: Music, label: "Audio", color: "text-green-400", bgColor: "bg-green-500/20", borderColor: "border-green-500/30", group: 2 },
+  file: { icon: FileCode, label: "Files", color: "text-pink-400", bgColor: "bg-pink-500/20", borderColor: "border-pink-500/30", group: 2 }
+};
+
+// Enterprise folder structure for AI Builder projects
+const ENTERPRISE_PROJECT_STRUCTURE = {
+  frontend: {
+    "public/": {
+      "index.html": "<!-- Entry point -->",
+      "favicon.ico": "",
+      "manifest.json": '{"name": "App", "short_name": "App"}'
+    },
+    "src/": {
+      "app/": {
+        "layout.tsx": "// App layout",
+        "page.tsx": "// Main page"
+      },
+      "components/": {
+        "ui/": {},
+        "layout/": {}
+      },
+      "features/": {
+        "auth/": {},
+        "feed/": {},
+        "profile/": {}
+      },
+      "store/": {},
+      "hooks/": {},
+      "services/": {},
+      "styles/": {},
+      "utils/": {}
+    },
+    "package.json": "",
+    "tailwind.config.js": "",
+    "vite.config.ts": ""
+  },
+  backend: {
+    "api-gateway/": {
+      "src/": {
+        "routes/": {},
+        "middlewares/": {},
+        "auth/": {}
+      }
+    },
+    "services/": {
+      "auth-service/": {},
+      "user-service/": {},
+      "media-service/": {}
+    },
+    "schemas/": {},
+    "database/": {
+      "migrations/": {},
+      "seed/": {}
+    }
+  },
+  mobile: {
+    "pwa/": {},
+    "android/": {},
+    "ios/": {}
+  },
+  shared: {
+    "types/": {},
+    "constants/": {},
+    "validation/": {},
+    "sdk/": {}
+  },
+  config: {
+    "app.json": "",
+    "build.json": "",
+    "features.json": "",
+    "ai-rules.json": ""
+  },
+  "ai-engine": {
+    "planners/": {},
+    "generators/": {},
+    "validators/": {},
+    "prompts/": {}
+  }
 };
 
 // Auth Modal Component
