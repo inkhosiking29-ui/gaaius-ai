@@ -631,7 +631,85 @@ class GAAIUSAPITester:
                 
         return success
 
-    def test_build_component_button(self):
+    def test_build_generate_netflix_clone(self):
+        """Test build generation with Netflix clone prompt - Review Request Test"""
+        success, response = self.run_test(
+            "Build Generate (Netflix Clone)",
+            "POST",
+            "build/generate",
+            200,
+            data={
+                "prompt": "Build a Netflix clone",
+                "current_code": "",
+                "use_blueprint": True
+            },
+            timeout=90
+        )
+        
+        if success:
+            code = response.get('code', '')
+            quality_score = response.get('quality_score', 0)
+            quality_passed = response.get('quality_passed', False)
+            code_length = len(code)
+            
+            print(f"   Generated code length: {code_length} chars")
+            print(f"   Quality score: {quality_score}")
+            print(f"   Quality passed: {quality_passed}")
+            print(f"   Model used: {response.get('model_used', 'Unknown')}")
+            
+            # Check for high quality code indicators
+            if quality_score > 70:
+                print("   ✅ High quality score > 70")
+            else:
+                print(f"   ⚠️  Quality score {quality_score} <= 70")
+                
+            if code_length > 5000:
+                print("   ✅ Substantial code length > 5000 chars")
+            else:
+                print(f"   ⚠️  Code length {code_length} <= 5000 chars")
+                
+            # Check for Netflix-like features in code
+            netflix_features = ['video', 'movie', 'stream', 'player', 'carousel', 'grid', 'card']
+            found_features = [feature for feature in netflix_features if feature in code.lower()]
+            
+            if found_features:
+                print(f"   ✅ Netflix-like features found: {', '.join(found_features)}")
+            else:
+                print("   ⚠️  No obvious Netflix-like features detected")
+                
+            if code:
+                print(f"   Code preview: {code[:150]}...")
+                
+        return success
+
+    def test_build_templates(self):
+        """Test GET /api/build/templates - Review Request Test"""
+        success, response = self.run_test(
+            "Build Templates",
+            "GET",
+            "build/templates",
+            200
+        )
+        
+        if success:
+            templates = response.get('templates', [])
+            print(f"   Available templates: {len(templates)}")
+            
+            if templates:
+                print("   ✅ Templates returned successfully")
+                # Show first few template names
+                for i, template in enumerate(templates[:3]):
+                    if isinstance(template, dict):
+                        name = template.get('name', f'Template {i+1}')
+                        print(f"     - {name}")
+                    else:
+                        print(f"     - {template}")
+                if len(templates) > 3:
+                    print(f"     ... and {len(templates) - 3} more")
+            else:
+                print("   ❌ No templates returned")
+                
+        return success
         """Test component library button generation"""
         success, response = self.run_test(
             "Build Component (Button)",
