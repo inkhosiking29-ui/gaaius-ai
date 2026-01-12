@@ -7,7 +7,7 @@ import requests
 import os
 import json
 
-BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://vigorous-williamson.preview.emergentagent.com')
+BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://app-scaffolder-1.preview.emergentagent.com')
 
 class TestBuildTemplates:
     """Tests for /api/build/templates endpoint"""

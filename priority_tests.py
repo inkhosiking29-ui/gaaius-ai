@@ -9,7 +9,7 @@ import time
 from datetime import datetime
 
 class PriorityTester:
-    def __init__(self, base_url="https://vigorous-williamson.preview.emergentagent.com"):
+    def __init__(self, base_url="https://app-scaffolder-1.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.token = None
