@@ -2227,12 +2227,23 @@ const DocumentStudio = ({ onBack }) => {
                     </>
                   ) : (
                     <>
-                      <p className="text-cyan-400/80 cursor-pointer hover:text-cyan-400 p-2 rounded hover:bg-white/5" onClick={() => setPrompt(`Create a professional ${documentTypes.find(d => d.id === documentType)?.label.toLowerCase()} for a technology company`)}>
-                        💡 "{documentTypes.find(d => d.id === documentType)?.label} for tech company"
-                      </p>
-                      <p className="text-cyan-400/80 cursor-pointer hover:text-cyan-400 p-2 rounded hover:bg-white/5" onClick={() => setPrompt(`Create a detailed ${documentTypes.find(d => d.id === documentType)?.label.toLowerCase()} with professional formatting`)}>
-                        💡 "Detailed professional {documentTypes.find(d => d.id === documentType)?.label.toLowerCase()}"
-                      </p>
+                      {/* Show quickTemplates if available for this document type */}
+                      {quickTemplates[documentType] ? (
+                        quickTemplates[documentType].slice(0, 4).map((template, idx) => (
+                          <p key={idx} className="text-cyan-400/80 cursor-pointer hover:text-cyan-400 p-2 rounded hover:bg-white/5" onClick={() => setPrompt(template.prompt)}>
+                            💡 {template.label}
+                          </p>
+                        ))
+                      ) : (
+                        <>
+                          <p className="text-cyan-400/80 cursor-pointer hover:text-cyan-400 p-2 rounded hover:bg-white/5" onClick={() => setPrompt(`Create a professional ${documentTypes.find(d => d.id === documentType)?.label.toLowerCase()} for a technology company`)}>
+                            💡 "{documentTypes.find(d => d.id === documentType)?.label} for tech company"
+                          </p>
+                          <p className="text-cyan-400/80 cursor-pointer hover:text-cyan-400 p-2 rounded hover:bg-white/5" onClick={() => setPrompt(`Create a detailed ${documentTypes.find(d => d.id === documentType)?.label.toLowerCase()} with professional formatting`)}>
+                            💡 "Detailed professional {documentTypes.find(d => d.id === documentType)?.label.toLowerCase()}"
+                          </p>
+                        </>
+                      )}
                     </>
                   )}
                 </div>
