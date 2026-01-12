@@ -46,7 +46,7 @@ groq_client = Groq(api_key=GROQ_API_KEY)
 from huggingface_hub import InferenceClient
 hf_client = InferenceClient(api_key=HF_TOKEN)
 
-# Import GAAIUS Build Brain v2
+# Import GAAIUS Build Brain v2 - Enhanced Platform
 from gaaius_builder import (
     APP_TEMPLATES, 
     generate_blueprint, 
@@ -54,7 +54,19 @@ from gaaius_builder import (
     GAAIUS_BUILD_PROMPT_V2,
     BLUEPRINT_SYSTEM_PROMPT,
     get_template_code,
-    get_available_templates
+    get_available_templates,
+    # New v2.0 features
+    ComponentLibrary,
+    LayoutEngine,
+    StateManager,
+    CacheManager,
+    SchemaValidator,
+    CodeGenerator,
+    ProjectExporter,
+    AIOrchestrator,
+    IDEInfrastructure,
+    GAIUSBuildPlatform,
+    initialize_gaaius_build
 )
 
 # Create the main app
