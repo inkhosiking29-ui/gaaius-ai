@@ -1516,16 +1516,32 @@ ${combinedHtml}`;
           <div className="flex-1 overflow-hidden">
             {rightPanelTab === "preview" && (
               <div className="h-full bg-white relative">
-                {/* Fullscreen toggle button */}
-                <button
-                  onClick={() => setIsPreviewFullscreen(true)}
-                  className="absolute top-2 right-2 z-10 bg-black/70 hover:bg-black/90 text-white p-2 rounded-lg transition-all shadow-lg"
-                  title="Enter fullscreen preview"
-                  data-testid="fullscreen-preview-btn"
-                >
-                  <Maximize2 className="w-4 h-4" />
-                </button>
+                {/* Preview controls */}
+                <div className="absolute top-2 right-2 z-10 flex gap-2">
+                  {/* Refresh button */}
+                  <button
+                    onClick={() => {
+                      setPreviewKey(prev => prev + 1);
+                      addTerminalLog("info", "🔄 Preview refreshed");
+                    }}
+                    className="bg-black/70 hover:bg-black/90 text-white p-2 rounded-lg transition-all shadow-lg"
+                    title="Refresh preview"
+                    data-testid="refresh-preview-btn"
+                  >
+                    <RefreshCw className="w-4 h-4" />
+                  </button>
+                  {/* Fullscreen button */}
+                  <button
+                    onClick={() => setIsPreviewFullscreen(true)}
+                    className="bg-black/70 hover:bg-black/90 text-white p-2 rounded-lg transition-all shadow-lg"
+                    title="Enter fullscreen preview"
+                    data-testid="fullscreen-preview-btn"
+                  >
+                    <Maximize2 className="w-4 h-4" />
+                  </button>
+                </div>
                 <iframe
+                  key={previewKey}
                   srcDoc={buildPreviewHtml()}
                   className="w-full h-full border-0"
                   title="Preview"
