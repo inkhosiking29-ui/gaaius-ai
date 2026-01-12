@@ -645,7 +645,7 @@ class GAAIUSAPITester:
             layout_type = response.get('type', '')
             print(f"   Generated layout type: {layout_type}")
             print(f"   HTML length: {len(html)} chars")
-            if 'grid' in html.lower() and 'card 1' in html:
+            if 'grid' in html.lower() and 'Card 1' in html:
                 print("   ✅ Grid layout contains expected elements")
             else:
                 print("   ⚠️  Grid layout may not contain expected elements")
