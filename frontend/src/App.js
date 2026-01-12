@@ -1432,15 +1432,16 @@ ${combinedHtml}`;
           )}
           
           <div className="p-4 border-t border-white/10">
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               <Input
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 placeholder="Build website or generate image..."
-                className="flex-1 bg-white/5 border-white/10"
+                className="flex-1 bg-white/5 border-white/10 h-11 text-sm px-4"
+                style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}
                 onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
               />
-              <Button onClick={handleGenerate} disabled={loading || imageLoading} className="bg-orange-500 hover:bg-orange-600">
+              <Button onClick={handleGenerate} disabled={loading || imageLoading} className="bg-orange-500 hover:bg-orange-600 h-11 px-5">
                 {(loading || imageLoading) ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
               </Button>
             </div>
