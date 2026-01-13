@@ -19,6 +19,7 @@ import jwt
 import requests
 import json
 import re
+from argon2 import PasswordHasher
 
 # Load environment variables
 ROOT_DIR = Path(__file__).parent
@@ -185,8 +186,21 @@ class Session(BaseModel):
 
 # ============== AUTH HELPERS ==============
 
+ph = PasswordHasher()
+
 def hash_password(password: str) -> str:
-    return hashlib.sha256(password.encode()).hexdigest()
+    # Use a computationally expensive password hashing algorithm (Argon2)
+    return ph.hash(password)
+
+def verify_password(password: str, password_hash: str) -> bool:
+    """
+    Verify a plaintext password against a stored Argon2 hash.
+    Returns True if the password is correct, False otherwise.
+    """
+    try:
+        return ph.verify(password_hash, password)
+    except Exception:
+        return False
 
 def create_token(user_id: str, email: str, is_pro: bool) -> str:
     payload = {
@@ -228,7 +242,7 @@ async def register(data: UserRegister):
 @api_router.post("/auth/login")
 async def login(data: UserLogin):
     user = await db.users.find_one({"email": data.email}, {"_id": 0})
-    if not user or user["password_hash"] != hash_password(data.password):
+    if not user or not verify_password(data.password, user["password_hash"]):
         raise HTTPException(status_code=401, detail="Invalid credentials")
     
     # Check pro status
