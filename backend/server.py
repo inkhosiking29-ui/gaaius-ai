@@ -347,9 +347,9 @@ async def create_payfast_payment(user = Depends(get_current_user)):
         "custom_str2": payment_id
     }
     
-    # Generate signature
+    # Generate signature using a strong hash function (SHA-256)
     param_string = "&".join([f"{k}={v}" for k, v in sorted(data.items()) if k != "signature"])
-    signature = hashlib.md5(param_string.encode()).hexdigest()
+    signature = hashlib.sha256(param_string.encode()).hexdigest()
     data["signature"] = signature
     
     # Store pending payment
